@@ -2,5 +2,5 @@ User notes are notes you take as a user of cmd.io to share with the community. T
 
 Please use your Slack username in your page name.
 
- * [UserNotes-progrium](UserNotes-progrium)
+ * [UserNotes:progrium](UserNotes:progrium)
  * Add your link here
