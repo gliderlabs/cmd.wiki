@@ -115,7 +115,7 @@ The recommended way to build commands from existing open source utilities is to 
 
 Alpine combines the small size of Busybox  (~5MB) with a large package index optimized for small disk footprints. You can search for packages [based on name](http://pkgs.alpinelinux.org/packages) or [based on contents](http://pkgs.alpinelinux.org/contents). If you can't find a package for a utility, you can try using `ubuntu-debootstrap`, which is a minimal Ubuntu image with `apt-get`. However it starts at ~90MB and easily bloats from there.
 
-Here is [jq](http://pkgs.alpinelinux.org/package/v3.4/main/x86_64/jq) for Alpine v3.4, so we can make a container for it with a simple Dockerfile that uses the `apk` package tool:
+[Here is jq](http://pkgs.alpinelinux.org/package/v3.4/main/x86_64/jq) for Alpine v3.4, so we can make a container for it with a simple Dockerfile that uses the `apk` package tool:
 
 ```
 FROM alpine:3.4
