@@ -15,6 +15,8 @@ Another important constraint of commands is that other than configured environme
 
 ## First time access
 
+> This document is currently for the alpha release channel (alpha.cmd.io) ... any accidental references to the cmd.io domain should be read as alpha.cmd.io
+
 Cmd.io uses your GitHub user for authentication. It also relies on the public keys stored with your GitHub account. If you haven't uploaded a public key to GitHub, you can easily add one in Settings under [SSH and GPG keys](https://github.com/settings/keys).
 
 Now you can connect to Cmd.io over SSH:
@@ -132,4 +134,59 @@ $ docker push progrium/jq
 ...
 ```
 
-At this point you can now install this command on Cmd.io like before. If you push new versions of the image, Cmd.io will pull it with the next run. 
+At this point you can now install this command on Cmd.io like before. If you push new versions of the image to Docker Hub, Cmd.io will pull it just before the next run. 
+
+### Commands based on scripts
+
+Making a container for a script is not that different from making it for an existing utility. You'll want to install the interpreter and any other utilities the script depends on the same way as before. But you'll also be adding your script and making it the entrypoint. 
+
+Create a file called `netpoll` and make sure it's executable with `chmod +x netpoll`. Inside it, put this Bash script that uses netcat to poll an address and port for roughly 10 seconds or until the port accepts a connection. If it connects it returns. If it times out it returns non-zero. A rather handy little script.
+
+```
+#!/bin/bash
+for retry in $(seq 1 ${TIMEOUT:-10}); do
+  nc -z -w 1 "$1" "$2" && break
+done
+```
+
+In the same directory create a `Dockerfile` like this:
+
+```
+FROM alpine:3.4
+RUN apk add --update bash netcat-openbsd
+COPY ./netpoll /bin/netpoll
+ENTRYPOINT ["/bin/netpoll"]
+```
+
+Build, push, and install with Cmd.io. Let's say I installed it as `netpoll`. I can run it against `cmd.io` port `22` and it returns immediately with status 0. Run against `cmd.io` port `23` and it blocks for at least 10 seconds before giving up and returning status 1.
+
+```
+$ ssh cmd.io netpoll cmd.io 22; echo $?
+0
+$ ssh cmd.io netpoll cmd.io 23; echo $?
+1
+```
+
+## Configuring commands
+
+Some of the real power in Cmd.io comes from what you can do with meta commands. Let's use the `:help` meta command on our `netpoll` command from before to see what we can do:
+
+```
+$ ssh cmd.io netpoll:help
+Usage:
+  ssh <user>@cmd.io netpoll:[command]
+
+Available Commands:
+  :access     Manage command access
+  :admins     Manage command admins
+  :config     Manage command configuration
+
+Use "[command] --help" for help about a meta command.
+```
+
+You can explore `:access` and `:admins` on your own. In short, access lets you share a command with others by adding and removing GitHub usernames. They can run it prefixed with your username and a slash. For example, if I shared `netpoll` with you, you could run it with `ssh cmd.io progrium/netpoll`. Access also lets you make a command public, letting any user run it, or make it private again.
+
+The difference between access and admins is currently that admins have access to these meta commands just like you. Users with access don't. A useful dynamic this allows is storing credentials in configuration, and users with just access can use your commands that use those credentials, but aren't able to see the credential themselves. 
+
+> **However, if there is a way to display the environment in your command, those credentials will be plainly visible. Use at your own risk.**
+
