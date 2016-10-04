@@ -283,3 +283,21 @@ delete-remote-prefix() {
 main | delete-remote-prefix
 ```
 This is just a template but from here you could deploy, do builds, run checks, or something more creative.
+
+#### git remote
+
+Once you've made a command from the above and installed it as `git-receive-pack`, you can add a remote to the repositories you want to push from like this: 
+
+```
+$ git remote add cmd ssh://progrium@cmd.io/repo/path
+```
+
+The name of the remote can be anything you like, here it's `cmd`. You can also drop the username if you were previously. The repo path can be anything as well, perhaps use it to determine what to do in your pre-receive script. 
+
+Unfortunately, `git-receive-pack` is not sharable. Perhaps in the near future there will be more integrated support in Cmd.io for this pattern.
+
+## What now?
+
+Now have fun! Hopefully you took notes during this process that you can add to [UserNotes](UserNotes). We'd love a record of your feedback. Keep taking notes about your experience and perhaps use them to document clever uses or patterns you discover.
+
+See you in Slack!
