@@ -7,11 +7,11 @@ Cmd.io is a service that remotely runs commands and scripts. The primary interfa
  * **Scripts you can use from anywhere.** Trigger and orchestrate other systems using any language.
  * **Share and control access to automation.** Build tools for your team or Rickroll your friends.
 
-Cmd.io commands can run any x86 64-bit program in an Linux Docker container. However, it's designed for commands and scripts as opposed to long-running daemons. In fact, commands can only run for a limited time before they timeout. So Cmd.io is also not suitable for replacing your shell. However, kudos for such a clever idea.
+Cmd.io commands can run any x86 64-bit program in an Linux Docker container. However, it's designed for commands and scripts as opposed to long-running daemons. In fact, commands can only run for a limited time before they timeout. So Cmd.io is also not suitable for replacing your shell. Kudos for such a clever idea, though.
 
 Commands are unable to listen on routable ports, which is not common with most commands anyway. In the rare cases you need to, such as debugging with netcat, consider using a tool like [ngrok](https://ngrok.com/).
 
-Another important constraint of commands is that other than configured environment variables they are stateless. If the command makes a file, it will not be there the next time you run it. Utilities that expect files on the filesystem will need to be wrapped so they can receive the file(s) via STDIN. There are examples of this later.
+Another important constraint of commands is that they are stateless. Besides configured environment variables, nothing persists across command runs. If the command makes a file, it will not be there the next time you run it. Utilities that expect files on the filesystem will need to be wrapped so they can receive the file(s) via STDIN. 
 
 ## First time access
 
@@ -22,7 +22,7 @@ Cmd.io uses your GitHub user for authentication. It also relies on the public ke
 Now you can connect to Cmd.io over SSH:
 
 ```
-$ ssh progrium@cmd.io
+$ ssh progrium@alpha.cmd.io
 Usage:
   ssh <user>@cmd.io [command]
 
@@ -37,7 +37,7 @@ Use "[command] --help" for help about a meta command.
 If you're logged into a user on your local machine with the same username as your GitHub username, SSH will use it by default. If not, you can still skip specifying a username with some configuration added to your `~/.ssh/config` file:
 
 ```
-Host cmd.io
+Host alpha.cmd.io
     User progrium
 ```
 
@@ -46,7 +46,7 @@ Host cmd.io
 When you start, the only commands available will be the root meta commands. Meta commands are prefixed with `:` and can either be root commands or meta commands on the commands you install. We'll talk about the former first. Root commands deal with managing your Cmd.io commands. For example, we can install a command with `:add`. We can see how with `--help`:
 
 ```
-$ ssh cmd.io :add --help
+$ ssh alpha.cmd.io :add --help
 Install a command
 
 Usage:
@@ -57,9 +57,9 @@ Usage:
 Although this help could be more helpful, it does at least tell us the arguments to `:add`. The first, `name`, is a name you choose for the command. The second, `source`, is where to get the command. Right now, the only supported sources are public Docker registries like Docker Hub. Let's use this mysterious Docker image, [progrium/welcome](https://hub.docker.com/r/progrium/welcome/):
 
 ```
-$ ssh cmd.io :add demo progrium/welcome
+$ ssh alpha.cmd.io :add demo progrium/welcome
 Command installed
-$ ssh cmd.io
+$ ssh alpha.cmd.io
 Usage:
   ssh <user>@cmd.io [command]
 
@@ -76,7 +76,7 @@ Use "[command] --help" for help about a meta command.
 Although it lacks a description, the command `demo` is now available. Run it:
 
 ```
-$ ssh cmd.io demo
+$ ssh alpha.cmd.io demo
 
 Hello! This is a cmd.io command. All it does is display this message.
 However, cmd.io commands can do lots more. They can pretty much do
@@ -95,9 +95,9 @@ Ignoring the fact this message is lying to you (Docker Hub is currently the *onl
 The container images you install don't need to be specific to Cmd.io. Pretty much any CLI tool in a container can be installed. Here's a [netcat](https://hub.docker.com/r/gophernet/netcat/) container we can use to show that `cmd.io` port `22` is open:
 
 ```
-$ ssh cmd.io :add nc gophernet/netcat
+$ ssh alpha.cmd.io :add nc gophernet/netcat
 Command installed
-$ ssh cmd.io nc -z -v cmd.io 22
+$ ssh alpha.cmd.io nc -z -v cmd.io 22
 cmd.io (159.203.159.60:22) open
 ``` 
 
@@ -161,9 +161,9 @@ ENTRYPOINT ["/bin/netpoll"]
 Build, push, and install with Cmd.io. Let's say I installed it as `netpoll`. I can run it against `cmd.io` port `22` and it returns immediately with status 0. Run against `cmd.io` port `23` and it blocks for at least 10 seconds before giving up and returning status 1.
 
 ```
-$ ssh cmd.io netpoll cmd.io 22; echo $?
+$ ssh alpha.cmd.io netpoll cmd.io 22; echo $?
 0
-$ ssh cmd.io netpoll cmd.io 23; echo $?
+$ ssh alpha.cmd.io netpoll cmd.io 23; echo $?
 1
 ```
 
@@ -172,7 +172,7 @@ $ ssh cmd.io netpoll cmd.io 23; echo $?
 Some of the real power in Cmd.io comes from what you can do with meta commands. Let's use the `:help` meta command on our `netpoll` command from before to see what we can do:
 
 ```
-$ ssh cmd.io netpoll:help
+$ ssh alpha.cmd.io netpoll:help
 Usage:
   ssh <user>@cmd.io netpoll:[command]
 
@@ -195,7 +195,7 @@ The difference between access and admins is currently that admins have access to
 Let's look at the `:config` meta command:
 
 ```
-$ ssh cmd.io netpoll:config --help
+$ ssh alpha.cmd.io netpoll:config --help
 Manage command configuration
 
 Usage:
@@ -214,9 +214,9 @@ What this help is not telling you is that running `:config` without `--help` wil
 Configuration is exposed to commands as environment variables, so you can usually just think of `:config` as managing environment variables. If you look back, our `netpoll` script actually uses a variable if set called `TIMEOUT`, which defaults to `10`. We can change that value by setting `TIMEOUT`:
 
 ```
-$ ssh cmd.io netpoll:config set TIMEOUT=30
+$ ssh alpha.cmd.io netpoll:config set TIMEOUT=30
 Config updated.
-$ ssh cmd.io netpoll:config
+$ ssh alpha.cmd.io netpoll:config
 TIMEOUT=30
 ```
 
