@@ -13,6 +13,10 @@ Commands are unable to listen on routable ports, which is not common with most c
 
 Another important constraint of commands is that they are stateless. Besides configured environment variables, nothing persists across command runs. If the command makes a file, it will not be there the next time you run it. Utilities that expect files on the filesystem will need to be wrapped so they can receive the file(s) via STDIN. 
 
+## User Notes
+
+We'd love it if you took notes about your experience getting started and then using Cmd.io. You can then share on [UserNotes](UserNotes) and we can use them as living documents to improve the experience. Also, if something is wrong on this page or any other, feel free to edit this wiki!
+
 ## First time access
 
 > This document is currently for the alpha release channel (alpha.cmd.io) ... any accidental references to the cmd.io domain should be read as alpha.cmd.io
