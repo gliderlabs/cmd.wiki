@@ -1,0 +1,12 @@
+User notes are notes you take as a user of cmd.io to share with the community. 
+
+First: I had to update my Github keys, per the [Github ssh settings page](https://github.com/settings/keys). I also updated my .ssh/config file.
+
+Second: there don't seem to be currently any default installed commands, not even a "help" command.
+
+```
+Edwards-MacBook-Air:.ssh emv$ ssh alpha.cmd.io :ls
+
+Installed Commands:
+
+```
