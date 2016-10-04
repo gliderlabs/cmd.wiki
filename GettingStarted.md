@@ -34,7 +34,7 @@ Available Commands:
 Use "[command] --help" for help about a meta command.
 ```
 
-If you're logged into a user on your local machine with the same username as your GitHub username, SSH will use it by default. If not, you can still skip specifying a username with some configuration added to your `~/.ssh/config` file:
+If you're using a local user with the same username as your GitHub username, SSH will use it by default. If not, you can also avoid specifying a username with some configuration added to your `~/.ssh/config` file:
 
 ```
 Host alpha.cmd.io
