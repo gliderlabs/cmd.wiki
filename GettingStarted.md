@@ -103,7 +103,7 @@ cmd.io (159.203.159.60:22) open
 
 ## Making commands
 
-You'll probably be using your own commands more than off-the-shelf commands. Right now, since Docker Hub is the only source for commands, making and publishing commands is as easy any Docker container. Once you've gone through this once, you'll be surprised at how quick the workflow is for making and updating Cmd.io commands. It's literally build, push, use.
+You'll probably be using your own commands more than off-the-shelf commands. Right now, since Docker Hub is the only source for commands, making and publishing commands is as easy any Docker container. After you've gone through this once, you'll be surprised at how quick the workflow is for making and updating Cmd.io commands. It's literally build, push, use.
 
 Up to this point, we haven't needed to use or install Docker. For the time being, you'll need Docker to make Cmd.io commands. We highly recommend [Docker for Mac](https://docs.docker.com/docker-for-mac/) if you're running macOS.
 
@@ -111,7 +111,7 @@ You'll also need a [Docker Hub](https://hub.docker.com/) account and be sure to 
 
 ### Commands based on existing utilities
 
-The recommended way to build commands from existing open source utilities is to install them via a package manager. Since Cmd.io may enforce a size limit on images, and also to keep your experience snappy, we highly encourage you to use Alpine Linux for all command containers. 
+The recommended way to build commands from existing open source utilities is to install them via a package manager. To keep your experience snappy, and since Cmd.io may enforce a size limit on images, we highly encourage you to use Alpine Linux for all command containers. 
 
 Alpine combines the small size of Busybox  (~5MB) with a large package index optimized for small disk footprints. You can search for packages [based on name](http://pkgs.alpinelinux.org/packages) or [based on contents](http://pkgs.alpinelinux.org/contents). If you can't find a package for a utility, you can try using `ubuntu-debootstrap`, which is a minimal Ubuntu image with `apt-get`. However it starts at ~90MB and easily bloats from there.
 
