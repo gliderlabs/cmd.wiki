@@ -10,3 +10,5 @@ Edwards-MacBook-Air:.ssh emv$ ssh alpha.cmd.io :ls
 Installed Commands:
 
 ```
+
+Third: after I read for a while, I wanted to explore what other people had published and shared.
