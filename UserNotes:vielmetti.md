@@ -36,3 +36,13 @@ Usage:
   awscli :access
 ```
 
+## Can you install a secret and also share a command?
+
+Tried to build a few secrets into `awscli` to allow me to do tasks that require access, e.g. dropping data into AWS IOT via the `aws iot-data` command.  However I was stopped for the day with
+
+```
+emv$ ssh alpha.cmd.io awscli:config set foo=bar
+ssh_exchange_identification: Connection closed by remote host
+```
+
+Til next time!
