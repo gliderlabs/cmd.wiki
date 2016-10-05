@@ -51,4 +51,12 @@ I suspect that the best kinds of things to put here (rather than install locally
 
 The other set of good things to do here are instances where you want a non-trivial command to be ubiquitously available, so that you can bootstrap a new machine or work in an unfamiliar environment and have your tools available to you without going through a big install process.
 
+## Leaking environment information from AWS CLI
+
+```
+ssh alpha.cmd.io vielmetti/awscli --region us-east-1 ec2 describe-instances
+```
+
+says an awful lot about the running environment.
+
 Til next time!
