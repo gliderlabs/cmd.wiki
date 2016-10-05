@@ -20,3 +20,7 @@ Fourth: after following the examples, it was easy to get `jq` into the system. S
 ## Installing a non-trivial command
 
 I want to get an AWS CLI command, e.g. like https://github.com/xueshanf/docker-awscli so that I can run Amazon administration tasks. This requires careful understanding of how credentials are packaged up and shared (or not shared).
+
+Following the instructions I get this set up. Now, where do the creds live? 
+
+```ssh_exchange_identification: Connection closed by remote host``` is an error message.
