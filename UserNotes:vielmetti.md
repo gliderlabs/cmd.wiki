@@ -23,4 +23,16 @@ I want to get an AWS CLI command, e.g. like https://github.com/xueshanf/docker-a
 
 Following the instructions I get this set up. Now, where do the creds live? 
 
-```ssh_exchange_identification: Connection closed by remote host``` is an error message.
+```ssh_exchange_identification: Connection closed by remote host``` is an error message, caused temporarily by an SSH bug which has been addressed.
+
+## Sharing your work
+
+Now that I have this awscli command loaded, how do I share with others? Cf the help text
+
+```
+emv$ ssh alpha.cmd.io awscli:access --help
+Manage command access
+Usage:
+  awscli :access
+```
+
