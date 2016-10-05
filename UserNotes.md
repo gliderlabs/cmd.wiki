@@ -4,4 +4,5 @@ Please use your Slack username in your page name.
 
 - [[UserNotes:progrium]]
 - [[UserNotes:vielmetti]]
+- [[UserNotes:hakamadare]]
 - Add your link here
