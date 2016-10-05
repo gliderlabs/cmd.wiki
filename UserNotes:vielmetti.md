@@ -45,4 +45,10 @@ emv$ ssh alpha.cmd.io awscli:config set foo=bar
 ssh_exchange_identification: Connection closed by remote host
 ```
 
+## Ideal systems to install here
+
+I suspect that the best kinds of things to put here (rather than install locally) are the sets of tasks where you would otherwise either do a complex install onto your local system, or hope that a Docker container is available to avoid the install process. The trickier the dependencies the more likely that Docker is the right answer to corral them. It would be best to avoid anything too CPU intensive (as there is a timeout on cmd.io tasks) but in general when install time >> run time this is a good option.
+
+The other set of good things to do here are instances where you want a non-trivial command to be ubiquitously available, so that you can bootstrap a new machine or work in an unfamiliar environment and have your tools available to you without going through a big install process.
+
 Til next time!
