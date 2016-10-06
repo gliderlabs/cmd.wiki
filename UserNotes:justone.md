@@ -128,6 +128,28 @@ $ cat test.md | ssh alpha.cmd.io md2html
 
 It works!!
 
+See about allowing others to run it:
+
+```
+$ ssh alpha.cmd.io md2html:access
+Nobody else has access to this command.
+$ ssh alpha.cmd.io md2html:access --help
+Manage command access
+
+Usage:
+  md2html :access [command]
+
+Available Commands:
+  add         Give a GitHub user access
+  public      Make command public to all
+  rm          Take access for GitHub user
+
+Use "[command] --help" for help about a meta command.
+
+$ ssh alpha.cmd.io md2html:access public
+Command is now public.
+```
+
 ## git push
 
 TBD
@@ -136,3 +158,4 @@ TBD
 
 * It'd be cool to be able to create command aliases that only varied by certain config values.
 * Does the image get pulled again if it is updated?  Looks like it does. :+1:
+* `--help` is interpreted by the command and not by cmd.io.  Forgot that it's `ssh alpha.cmd.io <cmd>:help`.
