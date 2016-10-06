@@ -75,4 +75,8 @@ curl "http://rt.theride.org/bustime/api/v1/getpredictions?key=$AAATA&stpid=$1"
 
 and the resulting setup handily pushes the AAATA variable into the environment into the variable for use by the script. Et voila.
 
+## Making really tiny Docker files
+
+It would perhaps be helpful to have the moral equivalent of "ls -l" so that we can see how big the Docker containers we are running are. In a small amount of experimentation I seem to be able to demonstrate that smaller setups do better. My experiments led me to `alpine` of course, and the smallest container I have that does useful work is 27 mb compressed (says Docker Hub).
+
 Til next time!
