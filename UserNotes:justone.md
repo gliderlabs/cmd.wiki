@@ -150,6 +150,12 @@ $ ssh alpha.cmd.io md2html:access public
 Command is now public.
 ```
 
+Command line for someone else to run:
+
+```
+echo -e "# Foo\n\n* one\n* two\n" | ssh alpha.cmd.io justone/md2html
+```
+
 ## git push
 
 TBD
