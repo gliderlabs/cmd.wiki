@@ -79,4 +79,8 @@ and the resulting setup handily pushes the AAATA variable into the environment i
 
 It would perhaps be helpful to have the moral equivalent of "ls -l" so that we can see how big the Docker containers we are running are. In a small amount of experimentation I seem to be able to demonstrate that smaller setups do better. My experiments led me to `alpine` of course, and the smallest container I have that does useful work is 27 mb compressed (says Docker Hub).
 
+## Public / published commands
+
+I put together a tiny command `ssh alpha.cmd.io vielmetti/directory` that spits back a list of some of the commands that people have shared. It should be possible to make shared commands more discoverable, if people want to share them. You might trap "cmd:access public" and update some registry, or otherwise derive some shared space that people can scribble on together to share what they are up to.
+
 Til next time!
