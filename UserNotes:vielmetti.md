@@ -79,8 +79,27 @@ and the resulting setup handily pushes the AAATA variable into the environment i
 
 It would perhaps be helpful to have the moral equivalent of "ls -l" so that we can see how big the Docker containers we are running are. In a small amount of experimentation I seem to be able to demonstrate that smaller setups do better. My experiments led me to `alpine` of course, and the smallest container I have that does useful work is 27 mb compressed (says Docker Hub).
 
+Smaller than that, yet; an alpine image with only 2 megabytes, `vielmetti/oblique` (Oblique Strategies).
+
 ## Public / published commands
 
 I put together a tiny command `ssh alpha.cmd.io vielmetti/directory` that spits back a list of some of the commands that people have shared. It should be possible to make shared commands more discoverable, if people want to share them. You might trap "cmd:access public" and update some registry, or otherwise derive some shared space that people can scribble on together to share what they are up to.
+
+## Mimicking persistent storage
+
+There's no reason that commands couldn't keep some credentials that would allow them to mount some persistent storage somewhere, do reads and writes, and then when they exit the persistent storage is still around for the next time the command is invoked.
+
+The test would be two containers "increment" and "decrement" that shared a counter somewhere, and when you ran "increment" the number would go up, and when you ran "decrement" the number would go down.
+
+Consider different filing systems. The count data could live on
+- a public wiki
+- a private S3 bucket
+- a private or public Git repository, or maybe the Git repo's wiki
+- some kind of user-level file system mounted with FUSE, with any number of back ends
+- an anonymous FTP server that supports GET and PUT
+- an NFS file system mounted within the container, like Amazon's EFS?
+- a Github gist, especially if you can create a nonce that gives write privs just to that gist.
+
+Ideally you'd be able to do this in such a way that if the secret was in any way compromised, that you would not risk anything else.
 
 Til next time!
