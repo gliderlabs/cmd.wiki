@@ -59,4 +59,20 @@ ssh alpha.cmd.io vielmetti/awscli --region us-east-1 ec2 describe-instances
 
 says an awful lot about the running environment.
 
+## Getting information into the running environment with `cmd:config set`
+
+I'm putting a wrapper around a script that requires an API key (not the AWS key but something simpler and lower risk).
+
+```
+ssh alpha.cmd.io getpredictions:config set AAATA=rw9xxxxxxxxxxxxxx
+```
+
+to set the key. The Dockerfile runs a shell script, and the shell script has a line
+
+```
+curl "http://rt.theride.org/bustime/api/v1/getpredictions?key=$AAATA&stpid=$1" 
+```
+
+and the resulting setup handily pushes the AAATA variable into the environment into the variable for use by the script. Et voila.
+
 Til next time!
