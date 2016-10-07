@@ -102,4 +102,21 @@ Consider different filing systems. The count data could live on
 
 Ideally you'd be able to do this in such a way that if the secret was in any way compromised, that you would not risk anything else.
 
+## Pushing environment variables into every session you run with `.ssh/config`
+
+If you want every session you run to have variables set - e.g. to help with the process of getting secrets into
+the environment without clogging up your command line - use something like this
+
+```
+Host alpha.cmd.io
+    User vielmetti
+    SendEnv MY_KEY
+```
+
+Note that this would insert this key into the environment for every command you run, so you would be best to only run commands that you trust in this case. (Not really sure if this is a great idea, but it really depends on your level of mutual trust. Then when you want to run a command that needs a key you can run it on your command line as
+
+```
+MY_KEY=secret ssh alpha.cmd.io mycommand
+```
+
 Til next time!
