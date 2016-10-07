@@ -119,4 +119,6 @@ Note that this would insert this key into the environment for every command you 
 MY_KEY=secret ssh alpha.cmd.io mycommand
 ```
 
+Alas this does not work right now as expected...
+
 Til next time!
