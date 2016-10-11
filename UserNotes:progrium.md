@@ -1,3 +1,11 @@
+## October 11, 2016
+
+Just about everybody that submitted the Google Form for access has been "mapped". That is, in Slack I list GitHub users and ask those in the channel to react to their username. This shows engagement and readiness, and also makes it easier for us to know who's who in the channel. So then I invite them to the GitHub Team that has access to the wiki/repo. This team is used to determine actual access by the app, so at this point they can use it. I DM them instructions on how to get started, pointing them to the wiki. 
+
+A few people haven't reacted to their username. I'd like to try and get everybody in that's requested access before moving on to inviting more. 
+
+Not having a web component yet has made this process interesting. It sort of forces a low tech, hands on approach. 
+
 ## October 4, 2016
 
 Today we opened it up to about 10 people. As expected, found some great bugs and holes in our observability tooling. With such a small group and all of them in Slack, it makes it easy to address each issue as they come, in near real-time working with users.  
