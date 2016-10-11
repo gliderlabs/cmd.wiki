@@ -6,6 +6,8 @@ A few people haven't reacted to their username. I'd like to try and get everybod
 
 Not having a web component yet has made this process interesting. It sort of forces a low tech, hands on approach. 
 
+Last week I gave an impromptu demo of cmd.io at a local meetup. Just to put the idea out there. I didn't do a great job at collecting interest. I'll be giving a real demo this Friday at a single track conference. I should at least funnel interest to the mailing list. 
+
 ## October 4, 2016
 
 Today we opened it up to about 10 people. As expected, found some great bugs and holes in our observability tooling. With such a small group and all of them in Slack, it makes it easy to address each issue as they come, in near real-time working with users.  
