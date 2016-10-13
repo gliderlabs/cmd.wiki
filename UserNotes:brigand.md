@@ -1,7 +1,7 @@
 I wanted to try cmd.io, but I don't have any big projects in mind for the moment. I built
 a command that writes a line of text to a github wiki page.
 
-Source code: https://github.com/brigand/wiki-chat
+Source code: https://github.com/brigand/wiki-chat  
 It dumps messages here: https://github.com/brigand/wiki-chat/wiki/Chat
 
 I was able to create a github oauth token and store it in `wiki-chat:config` without any trouble. I'd be curious
