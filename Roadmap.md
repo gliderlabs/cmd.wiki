@@ -20,7 +20,7 @@ Command namespace dedicated to a group, shared by multiple users. Great for team
 
 ## Feature Requests
 
- * Client that uploads current directory to command automatically
+ * Client that uploads current directory to command automatically -nate
  * Add your items here!
 
 ## Community Roadmap
