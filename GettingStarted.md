@@ -241,7 +241,7 @@ Here's an example to get you started. It involves three files: `Dockerfile`, `gi
 #### Dockerfile
 ```
 FROM alpine:3.4
-RUN apk add --update git sed bash
+RUN apk add --update --no-cache git sed bash
 COPY ./git-receive /bin/git-receive
 COPY ./pre-receive /hooks/
 ENTRYPOINT ["/bin/git-receive"]
