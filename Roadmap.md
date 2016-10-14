@@ -14,6 +14,10 @@ Basic command management UI, but also being able to run commands in a virtual te
 
 Optionally have commands come with their own Docker Engine instance. It would also be stateless, but allows you to perform Docker operations from your command, like builds and pushes, but also use or run programs in Docker for the duration of the command.
 
+### Groups (or Organizations)
+
+Command namespace dedicated to a group, shared by multiple users. Great for teams.
+
 ## Feature Requests
 
  * Client that uploads current directory to command automatically
@@ -21,7 +25,7 @@ Optionally have commands come with their own Docker Engine instance. It would al
 
 ## Community Roadmap
 
-### Source Release
+### Source Release, User Deploys
 
 ### Open Invite Beta
 
