@@ -1,3 +1,7 @@
+## October 14, 2016
+
+Sent an email to about 60 people that signed up for the announce list. More people are trickling into Slack. We migrated to the Dune cluster so there shouldn't be issues with AWS host roles getting applied to people's AWS commands. 
+
 ## October 11, 2016
 
 Just about everybody that submitted the Google Form for access has been "mapped". That is, in Slack I list GitHub users and ask those in the channel to react to their username. This shows engagement and readiness, and also makes it easier for us to know who's who in the channel. So then I invite them to the GitHub Team that has access to the wiki/repo. This team is used to determine actual access by the app, so at this point they can use it. I DM them instructions on how to get started, pointing them to the wiki. 
