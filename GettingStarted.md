@@ -123,7 +123,7 @@ Alpine combines the small size of Busybox  (~5MB) with a large package index opt
 
 ```
 FROM alpine:3.4
-RUN apk add --update jq
+RUN apk add --update --no-cache jq
 ENTRYPOINT ["/usr/bin/jq"]
 ```
 
