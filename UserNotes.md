@@ -7,4 +7,5 @@ Please use your Slack username in your page name.
 - [[UserNotes:hakamadare]]
 - [[UserNotes:mattaitchison]]
 - [[UserNotes:justone]]
+- [[UserNotes:yikaus]]
 - Add your link here
