@@ -16,6 +16,6 @@ Cmd was made to be a hosted service. It's open source not specifically for philo
 
 Hopefully this provides some context around why Cmd is to be open source, but perhaps should not be thought of as a typical open source project. In fact, if I ever introduce Cmd as an open source project, people immediately assume they will run it themselves. While that will be possible, it is not the intention of the project or how it is being built.
 
-Open source should not be synonymous with "run it yourself". 
+Open source should not be synonymous with "run it yourself", and commercial ventures should not be the only way to build cloud-based tools.
 
 If you're curious about how we can run Cmd as a hosted service without building a business around it, well it's a long story almost 10 years in the making. [Here is a blog post](http://progrium.com/blog/2009/10/29/public-open-source-services/) where the idea started to come together. [Here is a talk](https://vimeo.com/60885711) in which I further explain the problem and a more developed idea how to solve it. [Here is a post](http://progrium.com/wiki/BeyondStartups/) on why startups shouldn't be the only option. The current plan is a variation on autosustainable, which I'll be documenting soon.
