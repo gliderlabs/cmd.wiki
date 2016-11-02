@@ -26,3 +26,14 @@ $ ssh cmd.io :add hello-world cmd.io/hello-world
 ```
 
 Of course, dealing with storing docker images is a pain! May I recommend just proxying to ECR or the like?
+
+
+
+### terminal stuff
+
+On further examination, it seems very likely that resize events are being lost somewhere in there.
+
+Try also the wonderful jess/htop (with config TERM=xterm).
+
+
+Also, may I recommend defaulting TERM?
