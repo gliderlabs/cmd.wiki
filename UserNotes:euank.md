@@ -1,9 +1,11 @@
 ## 2016-11-01
 
+### sl and terminal issues
+
 Installed my `euank/sl` command, observed some messyness of terminal stuff. I'm totally unsurprised and it could lie in the TERM var mismatch + not doing the same term translation as docker. *shrug
 
 
-### Idea
+### Registry integration
 
 This needs some sort of registry integration that isn't bad. I should be able to `docker push` directly to cmdio. Potentially I should be able to sorta "push into prebuild templates".
 
@@ -29,7 +31,7 @@ Of course, dealing with storing docker images is a pain! May I recommend just pr
 
 
 
-### terminal stuff
+### more terminal stuff
 
 On further examination, it seems very likely that resize events are being lost somewhere in there.
 
