@@ -18,6 +18,10 @@ Optionally have commands come with their own Docker Engine instance. It would al
 
 Command namespace dedicated to a group, shared by multiple users. Great for teams.
 
+### Access Tokens for Automation
+
+Give access to non-GitHub users for automation purposes using tokens. Tokens can be used via HTTP or SSH (without SSH key). 
+
 ## Feature Requests
 
  * Client that uploads current directory to command automatically -nate
