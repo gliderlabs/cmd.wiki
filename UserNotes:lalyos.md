@@ -5,6 +5,23 @@ my initial use-cases for cmd.io:
   - template from stdin (for example create a custom sigil from a PR branch, check before merging)
   - git push based template generation, no local sigil install needed
 
+## SSH setup
+
+I like to type less (obviously you can create an alias as well), but ssh `ControlMaster` option
+will make all your cmd.io commands instant.
+
+Create ssh config for cmd.io which reuses a "background" ssh connection
+```
+cat >> ~/.ssh/config <<EOF
+Host cmd
+    Hostname alpha.cmd.io
+    User yourgithubname
+    ControlMaster auto
+    ControlPath /tmp/%r@%h:%p
+    ControlPersist yes
+EOF
+```
+
 ## List AWS resources
 
 This is the most common use-case, so lets start implementing it with cmd.io.
@@ -55,23 +72,6 @@ docker run -it \
   -e AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY \
   -e QUERY_BASE64=$(base64 <<< $QUERY) \
   lalyos/cmd-aws
-```
-
-## SSH setup
-
-You can type less (obviously you can create an alias as well), but ssh `ControlMaster` makes
-accelerated cmd.io commands after initial connection.
-
-Create ssh config for cmd.io which reuses a "background" ssh connection
-```
-cat >> ~/.ssh/config <<EOF
-Host cmd
-    Hostname alpha.cmd.io
-    User yourgithubname
-    ControlMaster auto
-    ControlPath /tmp/%r@%h:%p
-    ControlPersist yes
-EOF
 ```
 
 ## Custom Docker Image
