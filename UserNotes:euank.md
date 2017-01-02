@@ -1,3 +1,20 @@
+## 2017-01-01
+
+### ptty allocation breaks things
+
+The command `euank/htop` is public. Running the following works:
+
+```
+$ ssh -t alpha.cmd.io euank/htop
+# wait a couple seconds
+q
+$ # back to terminal prompt
+```
+
+However, if I send a large number of terminal resize events (e.g. just drag the terminal to be larger and smaller for a few seconds), the process no longer responds to 'q'.
+
+The process also never resizes
+
 ## 2016-11-01
 
 ### sl and terminal issues
