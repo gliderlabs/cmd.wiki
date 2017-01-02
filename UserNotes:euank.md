@@ -11,7 +11,7 @@ q
 $ # back to terminal prompt
 ```
 
-However, if I send a large number of terminal resize events (e.g. just drag the terminal to be larger and smaller for a few seconds), the process no longer responds to 'q'.
+However, if I send a large number of terminal resize events (e.g. just drag the terminal to be larger and smaller for a few seconds), the process no longer responds to 'q', and I'm left with what's basically a broken terminal (ctrl+c, f10, and q all don't exit).
 
 The process also never resizes
 
