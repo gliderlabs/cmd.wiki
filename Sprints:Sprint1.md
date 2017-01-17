@@ -1,5 +1,5 @@
-Started: Jan 4
-Ended: Jan 17
+* Started: Jan 4
+* Ended: Jan 17
 
 ## Retrospective
 
