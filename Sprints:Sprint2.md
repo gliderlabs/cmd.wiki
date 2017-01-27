@@ -15,4 +15,4 @@
 
 ### Next Sprint
  * Double estimations
- * Web UI, should be split up more.
+ * Web UI tasks should be split up more
