@@ -17,7 +17,7 @@ Besides the above, shell tools that might be useful in authoring Cmd.io commands
  * [shellpic](https://github.com/larsjsol/shellpic) - display images in the terminal
  * [underscore-cli](https://github.com/ddopson/underscore-cli) - utility-belt for hacking JSON and Javascript
  * [rambda-cli](https://github.com/raine/ramda-cli) - tool for processing data with functional pipelines
-
+ * [wopr](https://github.com/yaronn/wopr) - shell based dashboards and visualizations
 
 More lists:
 
