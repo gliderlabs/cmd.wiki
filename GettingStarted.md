@@ -47,7 +47,7 @@ Host alpha.cmd.io
 
 ## Installing a command
 
-When you start, the only commands available will be the root meta commands. Meta commands are prefixed with `:` and can either be root commands or meta commands on the commands you install. We'll talk about the former first. Root commands deal with managing your Cmd.io commands. For example, we can install a command with `:add`. We can see how with `--help`:
+When you start, the only commands available will be the builtin commands. Builtin commands are prefixed with `cmd-`. Builtin commands deal with managing your Cmd.io commands. For example, we can install a command with `cmd-add`. We can see how with `--help`:
 
 ```
 $ ssh alpha.cmd.io cmd-add --help
@@ -58,7 +58,7 @@ Usage:
 
 ```
 
-Although this help could be more helpful, it does at least tell us the arguments to `:add`. The first, `name`, is a name you choose for the command. The second, `source`, is where to get the command. Right now, the only supported sources are public Docker registries like Docker Hub. Let's use this mysterious Docker image, [progrium/welcome](https://hub.docker.com/r/progrium/welcome/):
+Although this help could be more helpful, it does at least tell us the arguments to `cmd-add`. The first, `name`, is a name you choose for the command. The second, `source`, is where to get the command. Right now, the only supported sources are public Docker registries like Docker Hub. Let's use this mysterious Docker image, [progrium/welcome](https://hub.docker.com/r/progrium/welcome/):
 
 ```
 $ ssh alpha.cmd.io cmd-add demo progrium/welcome
@@ -173,7 +173,7 @@ $ ssh alpha.cmd.io netpoll cmd.io 23; echo $?
 
 ## Configuring commands
 
-Some of the real power in Cmd.io comes from what you can do with meta commands. Let's use the `:help` meta command on our `netpoll` command from before to see what we can do:
+Some of the real power in Cmd.io comes from what you can do with meta commands. Meta command are commands that operate on a command. They look like `<command>:<metacommand>`. Let's use the `:help` meta command on our `netpoll` command from before to see what we can do:
 
 ```
 $ ssh alpha.cmd.io netpoll:help
