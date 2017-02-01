@@ -183,7 +183,7 @@ Usage:
 Available Commands:
   :access     Manage command access
   :admins     Manage command admins
-  :config     Manage command configuration
+  :env        Manage command environment
 
 Use "[command] --help" for help about a meta command.
 ```
@@ -206,8 +206,8 @@ Usage:
   demo :config [command]
 
 Available Commands:
-  set         Manage command configuration
-  unset       Manage command configuration
+  set         Manage command environment
+  unset       Manage command environment
 
 Use "[command] --help" for help about a meta command.
 
