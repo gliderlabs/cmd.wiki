@@ -31,9 +31,9 @@ Usage:
   ssh <user>@cmd.io [command]
 
 Available Commands:
-  :add             Install a command
-  :ls              List installed commands
-  :rm              Uninstall a command
+  cmd-add             Install a command
+  cmd-ls              List installed commands
+  cmd-rm              Uninstall a command
 
 Use "[command] --help" for help about a meta command.
 ```
@@ -50,27 +50,27 @@ Host alpha.cmd.io
 When you start, the only commands available will be the root meta commands. Meta commands are prefixed with `:` and can either be root commands or meta commands on the commands you install. We'll talk about the former first. Root commands deal with managing your Cmd.io commands. For example, we can install a command with `:add`. We can see how with `--help`:
 
 ```
-$ ssh alpha.cmd.io :add --help
+$ ssh alpha.cmd.io cmd-add --help
 Install a command
 
 Usage:
-  ssh <user>@cmd.io :add <name> <source>
+  ssh <user>@cmd.io cmd-add <name> <source>
 
 ```
 
 Although this help could be more helpful, it does at least tell us the arguments to `:add`. The first, `name`, is a name you choose for the command. The second, `source`, is where to get the command. Right now, the only supported sources are public Docker registries like Docker Hub. Let's use this mysterious Docker image, [progrium/welcome](https://hub.docker.com/r/progrium/welcome/):
 
 ```
-$ ssh alpha.cmd.io :add demo progrium/welcome
+$ ssh alpha.cmd.io cmd-add demo progrium/welcome
 Command installed
 $ ssh alpha.cmd.io
 Usage:
   ssh <user>@cmd.io [command]
 
 Available Commands:
-  :add             Install a command
-  :ls              List installed commands
-  :rm              Uninstall a command
+  cmd-add             Install a command
+  cmd-ls              List installed commands
+  cmd-rm              Uninstall a command
   demo
 
 Use "[command] --help" for help about a meta command.
@@ -99,7 +99,7 @@ Ignoring the fact this message is lying to you (Docker Hub is currently the *onl
 The container images you install don't need to be specific to Cmd.io. Pretty much any CLI tool in a container can be installed. Here's a [netcat](https://hub.docker.com/r/gophernet/netcat/) container we can use to show that `cmd.io` port `22` is open:
 
 ```
-$ ssh alpha.cmd.io :add nc gophernet/netcat
+$ ssh alpha.cmd.io cmd-add nc gophernet/netcat
 Command installed
 $ ssh alpha.cmd.io nc -z -v cmd.io 22
 cmd.io (159.203.159.60:22) open
@@ -196,11 +196,11 @@ The difference between access and admins is currently that admins have access to
 
 ### Setting environment variables
 
-Let's look at the `:config` meta command:
+Let's look at the `:env` meta command:
 
 ```
-$ ssh alpha.cmd.io netpoll:config --help
-Manage command configuration
+$ ssh alpha.cmd.io netpoll:env --help
+Manage command environment
 
 Usage:
   demo :config [command]
@@ -213,14 +213,14 @@ Use "[command] --help" for help about a meta command.
 
 ```
 
-What this help is not telling you is that running `:config` without `--help` will list current configuration values. However if you do that now, there will be no output since there is no configuration. Let's set configuration on `netpoll`. 
+What this help is not telling you is that running `:env` without `--help` will list current configuration values. However if you do that now, there will be no output since there is no configuration. Let's set configuration on `netpoll`. 
 
 Configuration is exposed to commands as environment variables, so you can usually just think of `:config` as managing environment variables. If you look back, our `netpoll` script actually uses a variable if set called `TIMEOUT`, which defaults to `10`. We can change that value by setting `TIMEOUT`:
 
 ```
-$ ssh alpha.cmd.io netpoll:config set TIMEOUT=30
+$ ssh alpha.cmd.io netpoll:env set TIMEOUT=30
 Config updated.
-$ ssh alpha.cmd.io netpoll:config
+$ ssh alpha.cmd.io netpoll:env
 TIMEOUT=30
 ```
 
