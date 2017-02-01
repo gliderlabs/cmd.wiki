@@ -8,6 +8,7 @@ Some of these ideas might seem like just ad-hoc microservices. That might sugges
  * Easier to use from scripts via SSH
  * Also usable from HTTP / apps
  * Embeddable on pages with WebSocket
+ * commandline REST-clients to promote and streamline agile business-to-business operations
 
 ## Slack notifier
 
