@@ -8,3 +8,5 @@ real    0m47.615s
 user    0m0.028s
 sys     0m0.012s
 ```
+
+* "Ignoring the fact this message is lying to you" <-- good marketing, lets ppl know the potential is huge
