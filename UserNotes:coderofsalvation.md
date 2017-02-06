@@ -1,6 +1,4 @@
-* clicking Overview in https://progrium.github.io/cmd/guide/setup will resolve to rssfeed
-* Docker-words might need a link to the docker-page (people who know shell, but don't know docker)
-
+> NOTE: clicking Overview in https://progrium.github.io/cmd/guide/setup will resolve to rssfeed
 
 Had to control-C because installation didn't finish:
 ```
