@@ -7,7 +7,7 @@ Cmd.io is a service that remotely runs commands and scripts. The primary interfa
  * **Scripts you can use from anywhere.** Trigger and orchestrate other systems using any language.
  * **Share and control access to automation.** Build tools for your team or Rickroll your friends.
 
-Cmd.io commands can run any x86 64-bit program in an Linux Docker container. However, it's designed for commands and scripts as opposed to long-running daemons. In fact, commands can only run for a limited time before they timeout. So Cmd.io is also not suitable for replacing your shell. Kudos for such a clever idea, though.
+Cmd.io commands can run any x86 64-bit program in a Linux Docker container. However, it's designed for commands and scripts as opposed to long-running daemons. In fact, commands can only run for a limited time before they timeout. So Cmd.io is also not suitable for replacing your shell. Kudos for such a clever idea, though.
 
 Commands are unable to listen on routable ports, which is not common with most commands anyway. In the rare cases you need to, such as debugging with netcat, consider using a tool like [ngrok](https://ngrok.com/).
 
