@@ -203,7 +203,7 @@ $ ssh alpha.cmd.io netpoll:env --help
 Manage command environment
 
 Usage:
-  demo :config [command]
+  demo :env [command]
 
 Available Commands:
   set         Manage command environment
@@ -215,7 +215,7 @@ Use "[command] --help" for help about a meta command.
 
 What this help is not telling you is that running `:env` without `--help` will list current configuration values. However if you do that now, there will be no output since there is no configuration. Let's set configuration on `netpoll`. 
 
-Configuration is exposed to commands as environment variables, so you can usually just think of `:config` as managing environment variables. If you look back, our `netpoll` script actually uses a variable if set called `TIMEOUT`, which defaults to `10`. We can change that value by setting `TIMEOUT`:
+Configuration is exposed to commands as environment variables, so you can usually just think of `:env` as managing environment variables. If you look back, our `netpoll` script actually uses a variable if set called `TIMEOUT`, which defaults to `10`. We can change that value by setting `TIMEOUT`:
 
 ```
 $ ssh alpha.cmd.io netpoll:env set TIMEOUT=30
