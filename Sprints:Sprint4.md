@@ -1,8 +1,8 @@
  * Start: Feb 13
  * End: Feb 24
- * [Milestone](https://github.com/gliderlabs/cmd/milestone/ID)
- * [Archived Project](https://github.com/gliderlabs/cmd/issues/ID)
- * Goal: 
+ * [Milestone](https://github.com/gliderlabs/cmd/milestone/5)
+ * [Archived Project]()
+ * Goal: Bugs and instrumentation, plus last bits of pushing new users
 
 ## Retrospective
 
