@@ -31,9 +31,15 @@ Usage:
   ssh <user>@cmd.io [command]
 
 Available Commands:
-  cmd-add             Install a command
-  cmd-ls              List installed commands
-  cmd-rm              Uninstall a command
+  :access     Manage command access
+  :add        Install a command
+  :admins     Manage command admins
+  :create     Create a command
+  :delete     Delete a command
+  :edit       Edit a command
+  :env        Manage command environment
+  :ls         List installed commands
+  :tokens 
 
 Use "[command] --help" for help about a meta command.
 ```
@@ -47,31 +53,36 @@ Host alpha.cmd.io
 
 ## Installing a command
 
-When you start, the only commands available will be the builtin commands. Builtin commands are prefixed with `cmd-`. Builtin commands deal with managing your Cmd.io commands. For example, we can install a command with `cmd-add`. We can see how with `--help`:
+When you start, the only commands available will be the builtin commands. Builtin commands are prefixed with `:`. Builtin commands deal with managing your Cmd.io commands. For example, we can install a command with `:add`. We can see how with `--help`:
 
 ```
-$ ssh alpha.cmd.io cmd-add --help
+$ ssh alpha.cmd.io :add --help
 Install a command
 
 Usage:
-  ssh <user>@cmd.io cmd-add <name> <source>
+  ssh <user>@cmd.io :add <name> <source>
 
 ```
 
-Although this help could be more helpful, it does at least tell us the arguments to `cmd-add`. The first, `name`, is a name you choose for the command. The second, `source`, is where to get the command. Right now, the only supported sources are public Docker registries like Docker Hub. Let's use this mysterious Docker image, [progrium/welcome](https://hub.docker.com/r/progrium/welcome/):
+Although this help could be more helpful, it does at least tell us the arguments to `:add`. The first, `name`, is a name you choose for the command. The second, `source`, is where to get the command. Right now, the only supported sources are public Docker registries like Docker Hub. Let's use this mysterious Docker image, [progrium/welcome](https://hub.docker.com/r/progrium/welcome/):
 
 ```
-$ ssh alpha.cmd.io cmd-add demo progrium/welcome
+$ ssh alpha.cmd.io :add demo progrium/welcome
 Command installed
 $ ssh alpha.cmd.io
 Usage:
   ssh <user>@cmd.io [command]
 
 Available Commands:
-  cmd-add             Install a command
-  cmd-ls              List installed commands
-  cmd-rm              Uninstall a command
-  demo
+  :access     Manage command access
+  :add        Install a command
+  :admins     Manage command admins
+  :create     Create a command
+  :delete     Delete a command
+  :edit       Edit a command
+  :env        Manage command environment
+  :ls         List installed commands
+  :tokens 
 
 Use "[command] --help" for help about a meta command.
 
@@ -99,7 +110,7 @@ Ignoring the fact this message is lying to you (Docker Hub is currently the *onl
 The container images you install don't need to be specific to Cmd.io. Pretty much any CLI tool in a container can be installed. Here's a [netcat](https://hub.docker.com/r/gophernet/netcat/) container we can use to show that `cmd.io` port `22` is open:
 
 ```
-$ ssh alpha.cmd.io cmd-add nc gophernet/netcat
+$ ssh alpha.cmd.io :add nc gophernet/netcat
 Command installed
 $ ssh alpha.cmd.io nc -z -v cmd.io 22
 cmd.io (159.203.159.60:22) open
