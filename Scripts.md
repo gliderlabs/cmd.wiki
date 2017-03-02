@@ -13,3 +13,7 @@ The standard shebang line works as usual, defining the interpreter of the rest o
 #!cmd alpine terraform
 #!/usr/bin/terraform
 ```
+Once you've written a script and you have it as a local file, you can simply pipe it into the `:create` command to "install" on your Cmd.io account:
+```
+$ cat ./script | ssh alpha.cmd.io :create mycommand
+```
