@@ -7,6 +7,7 @@ Please use your Slack username in your page name.
 - [[UserNotes:euank]]
 - [[UserNotes:hakamadare]]
 - [[UserNotes:justone]]
+- [[UserNotes:lalyos]]
 - [[UserNotes:mattaitchison]]
 - [[UserNotes:progrium]]
 - [[UserNotes:vielmetti]]
