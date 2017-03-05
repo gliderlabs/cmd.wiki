@@ -2,12 +2,13 @@ User notes are notes you take as a user of cmd.io to share with the community. T
 
 Please use your Slack username in your page name.
 
+- [[UserNotes:brigand]]
+- [[UserNotes:coderofsalvation]]
+- [[UserNotes:euank]]
+- [[UserNotes:hakamadare]]
+- [[UserNotes:justone]]
+- [[UserNotes:mattaitchison]]
 - [[UserNotes:progrium]]
 - [[UserNotes:vielmetti]]
-- [[UserNotes:hakamadare]]
-- [[UserNotes:mattaitchison]]
-- [[UserNotes:justone]]
 - [[UserNotes:yikaus]]
-- [[UserNotes:euank]]
-- [[UserNotes:coderofsalvation]]
 - Add your link here
