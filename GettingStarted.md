@@ -32,7 +32,7 @@ Usage:
 
 Available Commands:
   :access     Manage command access
-  :add        Install a command
+  :create     Create a command
   :admins     Manage command admins
   :create     Create a command
   :delete     Delete a command
