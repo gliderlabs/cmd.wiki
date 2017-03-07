@@ -51,265 +51,89 @@ Host alpha.cmd.io
     User progrium
 ```
 
-## Installing a command
+## Making a command
 
-When you start, the only commands available will be the builtin commands. Builtin commands are prefixed with `:`. Builtin commands deal with managing your Cmd.io commands. For example, we can install a command with `:add`. We can see how with `--help`:
+> If you're looking for docs on `:add`, see [AddCommand](https://github.com/gliderlabs/cmd/wiki/AddCommand)
 
-```
-$ ssh alpha.cmd.io :add --help
-Install a command
-
-Usage:
-  ssh <user>@cmd.io :add <name> <source>
+When you start, the only commands available will be the builtin commands. Builtin commands are prefixed with `:`. Builtin commands deal with managing your Cmd.io commands. For example, we can create a command with `:create`. First, we have to create a Cmd script locally to feed into it. Let's make a `hello.cmd` file:
 
 ```
-
-Although this help could be more helpful, it does at least tell us the arguments to `:add`. The first, `name`, is a name you choose for the command. The second, `source`, is where to get the command. Right now, the only supported sources are public Docker registries like Docker Hub. Let's use this mysterious Docker image, [progrium/welcome](https://hub.docker.com/r/progrium/welcome/):
-
-```
-$ ssh alpha.cmd.io :add demo progrium/welcome
-Command installed
-$ ssh alpha.cmd.io
-Usage:
-  ssh <user>@cmd.io [command]
-
-Available Commands:
-  :access     Manage command access
-  :add        Install a command
-  :admins     Manage command admins
-  :create     Create a command
-  :delete     Delete a command
-  :edit       Edit a command
-  :env        Manage command environment
-  :ls         List installed commands
-  :tokens 
-
-Use "[command] --help" for help about a meta command.
-
+#!cmd alpine bash
+#!/bin/bash
+echo "Hello world!"
 ```
 
-Although it lacks a description, the command `demo` is now available. Run it:
+You'll notice this looks like a standard shell script with the addition of an extra shebang line. This tells Cmd.io how to build the environment for the command. The first argument `alpine` is the distro, Alpine Linux, which is currently the only supported Linux distro. Any following arguments are packages to install. You can search for packages [based on name](http://pkgs.alpinelinux.org/packages) or [based on contents](http://pkgs.alpinelinux.org/contents).
 
+Let's create the command from the script:
 ```
-$ ssh alpha.cmd.io demo
-
-Hello! This is a cmd.io command. All it does is display this message.
-However, cmd.io commands can do lots more. They can pretty much do
-anything you can do in a Docker container, except for long-running
-processes like daemons.
-
-You can install cmd.io commands from a number of sources, including
-anything off Docker Hub. Once you have a command installed, you can
-configure it and share access to it. Anybody that has access to your
-command can run it from anywhere they have an SSH client.
-
+$ cat hello.cmd | ssh alpha.cmd.io :create hello
+Creating command... done
 ```
-
-Ignoring the fact this message is lying to you (Docker Hub is currently the *only* source for commands), you've run your first Cmd.io command! 
-
-The container images you install don't need to be specific to Cmd.io. Pretty much any CLI tool in a container can be installed. Here's a [netcat](https://hub.docker.com/r/gophernet/netcat/) container we can use to show that `cmd.io` port `22` is open:
-
+Now we can run it:
 ```
-$ ssh alpha.cmd.io :add nc gophernet/netcat
-Command installed
-$ ssh alpha.cmd.io nc -z -v cmd.io 22
-cmd.io (159.203.159.60:22) open
-``` 
-
-## Making commands
-
-You'll probably be using your own commands more than off-the-shelf commands. Right now, since Docker Hub is the only source for commands, making and publishing commands is as easy as any Docker container. After you've gone through this once, you might be surprised at how quickly you can make and update Cmd.io commands. It's literally build, push, use.
-
-Up to this point, we haven't needed to use or install Docker. For the time being, you'll need Docker to make Cmd.io commands. We highly recommend [Docker for Mac](https://docs.docker.com/docker-for-mac/) if you're running macOS.
-
-You'll also need a [Docker Hub](https://hub.docker.com/) account and be sure to login with Docker (`docker login`).
+$ ssh alpha.cmd.io hello
+Hello world!
+```
 
 ### Commands based on existing utilities
 
-The recommended way to build commands from existing open source utilities is to install them via a package manager. To keep your experience snappy, and since Cmd.io may enforce a size limit on images, we highly encourage you to use Alpine Linux for all command containers. 
-
-Alpine combines the small size of Busybox  (~5MB) with a large package index optimized for small disk footprints. You can search for packages [based on name](http://pkgs.alpinelinux.org/packages) or [based on contents](http://pkgs.alpinelinux.org/contents). If you can't find a package for a utility, you can try using `ubuntu-debootstrap`, which is a minimal Ubuntu image with `apt-get`. However it starts at ~90MB and easily bloats from there.
-
-[Here is jq](http://pkgs.alpinelinux.org/package/v3.4/main/x86_64/jq) for Alpine v3.4, so we can make a container for it with a simple Dockerfile that uses the `apk` package tool:
+If you want to build a command based on an existing Alpine package, you can just install it and then specify it as the "interpreter" (in this case it's acting as an "entrypoint"). No need to specify a full path, but you can if you want. Here's a script to make a [jq](https://stedolan.github.io/jq/) command:
 
 ```
-FROM alpine:3.4
-RUN apk add --update --no-cache jq
-ENTRYPOINT ["/usr/bin/jq"]
+#!cmd alpine jq
+#!jq
+```
+Create the command as usual, let's say that above was called `jq.cmd`:
+```
+$ cat jq.cmd | ssh alpha.cmd.io :create jq
 ```
 
-The directives used in this example are nearly all that make sense to use for Cmd.io commands, but here is the full [Dockerfile reference](https://docs.docker.com/engine/reference/builder/).
-
-Now we can build this with Docker, assuming we're in the directory with the Dockerfile. Immediately after building, we can push to Docker Hub. Replace `progrium` with your Docker ID.
-
+If you're unfamiliar with Alpine, the easiest way to interactively experiment with it is using Docker. The official `alpine` image is the same image used by Cmd.io. Here's how you'd jump into an Alpine shell in Docker:
 ```
-$ docker build -t progrium/jq .
-...
-$ docker push progrium/jq
-...
-```
-
-At this point you can now install this command on Cmd.io like before. If you push new versions of the image to Docker Hub, Cmd.io will pull it just before the next run. 
-
-### Commands based on scripts
-
-Making a container for a script is not that different from making it for an existing utility. You'll want to install the interpreter and any other utilities the script depends on the same way as before. But you'll also be adding your script and making it the entrypoint. 
-
-Create a file called `netpoll` and make sure it's executable with `chmod +x netpoll`. Inside it, put this Bash script that uses netcat to poll an address and port for roughly 10 seconds or until the port accepts a connection. If it connects it returns. If it times out it returns non-zero. A rather handy little script.
-
-```
-#!/bin/bash
-for retry in $(seq 1 ${TIMEOUT:-10}); do
-  nc -z -w 1 "$1" "$2" && break
-done
-```
-
-In the same directory create a `Dockerfile` like this:
-
-```
-FROM alpine:3.4
-RUN apk add --update bash netcat-openbsd
-COPY ./netpoll /bin/netpoll
-ENTRYPOINT ["/bin/netpoll"]
-```
-
-Build, push, and install with Cmd.io. Let's say I installed it as `netpoll`. I can run it against `cmd.io` port `22` and it returns immediately with status 0. Run against `cmd.io` port `23` and it blocks for at least 10 seconds before giving up and returning status 1.
-
-```
-$ ssh alpha.cmd.io netpoll cmd.io 22; echo $?
-0
-$ ssh alpha.cmd.io netpoll cmd.io 23; echo $?
-1
+$ docker run -it alpine sh
 ```
 
 ## Configuring commands
 
-Some of the real power in Cmd.io comes from what you can do with meta commands. Meta command are commands that operate on a command. They look like `<command>:<metacommand>`. Let's use the `:help` meta command on our `netpoll` command from before to see what we can do:
+Some of the real power in Cmd.io comes from what you can do with other builtin commands. You can see all the commands with `ssh alpha.cmd.io :help`.
 
-```
-$ ssh alpha.cmd.io netpoll:help
-Usage:
-  ssh <user>@cmd.io netpoll:[command]
+You can explore `:access` and `:admins` on your own. In short, `:access` lets you share a command with others by adding and removing GitHub usernames. They can run it prefixed with your username and a slash. For example, if I shared `jq` with you, you could run it with `ssh cmd.io progrium/jq`. 
 
-Available Commands:
-  :access     Manage command access
-  :admins     Manage command admins
-  :env        Manage command environment
+Tokens can also be created to provide access to commands without an account. These are required to use the Run API. Read [this post](https://medium.com/cmd-io/shell-scripts-run-via-secure-web-api-9a59642ee460) to learn how to use the Run API and tokens.
 
-Use "[command] --help" for help about a meta command.
-```
-
-You can explore `:access` and `:admins` on your own. In short, access lets you share a command with others by adding and removing GitHub usernames. They can run it prefixed with your username and a slash. For example, if I shared `netpoll` with you, you could run it with `ssh cmd.io progrium/netpoll`. Access also lets you make a command public, letting any user run it, or make it private again.
-
-The difference between access and admins is currently that admins have access to these meta commands just like you. Users with access don't. A useful dynamic this allows is storing credentials in configuration, and users with just access can use your commands that use those credentials, but aren't able to see the credential themselves. 
+The difference between access and admins is that admins perform these builtin commands on the command just like you. Users with access don't. A useful dynamic this allows is storing credentials in configuration, and users with just access can use your commands that use those credentials, but aren't able to see the credential themselves. 
 
 > **However, if there is a way to display the environment in your command, those credentials will be plainly visible. Use at your own risk.**
 
 ### Setting environment variables
 
-Let's look at the `:env` meta command:
+Let's look at the `:env` builtin command help:
 
 ```
-$ ssh alpha.cmd.io netpoll:env --help
+$ ssh alpha.cmd.io :env --help
 Manage command environment
 
 Usage:
-  demo :env [command]
-
-Available Commands:
-  set         Manage command environment
-  unset       Manage command environment
-
-Use "[command] --help" for help about a meta command.
+  ssh <user>@cmd.io :env <name>
 
 ```
 
-What this help is not telling you is that running `:env` without `--help` will list current configuration values. However if you do that now, there will be no output since there is no configuration. Let's set configuration on `netpoll`. 
-
-Configuration is exposed to commands as environment variables, so you can usually just think of `:env` as managing environment variables. If you look back, our `netpoll` script actually uses a variable if set called `TIMEOUT`, which defaults to `10`. We can change that value by setting `TIMEOUT`:
+This help is not terribly helpful yet. It should say:
+```
+Usage:
+  ssh <user>@cmd.io :env <name> [set|unset] [key=value]...
 
 ```
-$ ssh alpha.cmd.io netpoll:env set TIMEOUT=30
-Config updated.
-$ ssh alpha.cmd.io netpoll:env
-TIMEOUT=30
+
+So we can set an environment variable such as `FOOBAR` with the value `foobar` on the `hello` command with:
 ```
-
-Now if you use `netpoll` against a port that's not accepting connections, it's going to loop 30 times instead of 10. This will apply to any user that has access to this command. 
-
-## Handling `git push`
-
-There are a number of patterns and recipes to cover elsewhere in this wiki, but I'm going to share this one here. You can use Cmd.io commands over SSH as Git remote endpoints to implement and react to `git push` from your repositories. Specifically, you can use one command for Git remotes: `git-receive-pack`. 
-
-You see, all that happens when you `git push` to an SSH remote like `git@github.com:gliderlabs/cmd.git` is it translates to the SSH command `ssh git@github.com git-receive-pack 'gliderlabs/cmd.git'`. This opens a session to `github.com` and runs the command `git-receive-pack` with the repo path argument. The actual `git-receive-pack` command then reads packed Git data over STDIN and applies it to the bare repository on the filesystem that was provided as an argument.
-
-What Heroku and later [gitreceive](https://github.com/progrium/gitreceive), Dokku, Flynn, etc all do in some form effectively is wrap `git-receive-pack` and install a pre-receive hook into the repository (perhaps created on the fly) that does some task. Git is designed to display the output of that hook back to the user during the push, so from that hook script you can `git archive` to get a tar of what was pushed and do whatever you want with it.
-
-Currently, you can do this with Cmd.io by creating a command named `git-receive-pack`, which will handle all Git pushes to Cmd.io that authenticate with your username. Cmd.io is doing nothing special to make this work, but now you need a command that will properly handle the push. 
-
-Here's an example to get you started. It involves three files: `Dockerfile`, `git-receive`, and `pre-receive`. Remember the last two need to have `chmod +x` run on them. 
-
-#### Dockerfile
+$ ssh alpha.cmd.io :env hello set FOOBAR=foobar
 ```
-FROM alpine:3.4
-RUN apk add --update --no-cache git sed bash
-COPY ./git-receive /bin/git-receive
-COPY ./pre-receive /hooks/
-ENTRYPOINT ["/bin/git-receive"]
+We can see all environment set with:
 ```
-Note that anything your `pre-receive` script is going to use also needs to be installed in this Dockerfile.
-
-#### git-receive
+$ ssh alpha.cmd.io :env hello
 ```
-#!/bin/bash
-repo="$1"
-if [[ "$repo" != /* ]]; then
-  repo="/$repo"
-fi
-git init --quiet --bare "$repo"
-cp /hooks/pre-receive $repo/hooks
-git-shell -c "git-receive-pack '$repo'"
-```
-This normalizes the repository argument, creates a bare repo in that location, installs `pre-receive` as a hook for that repository, and performs the actual `git-receive-pack`. This will then trigger `pre-receive`.
-
-#### pre-receive
-```
-#!/bin/bash
-
-main() {
-  # reads git push header data into variables
-  read old new ref 
-
-  # use archive to tarpipe pushed branch files to a working directory
-  git archive "$new" | (cd /tmp && tar -xpf -)
-
-  # go to that directory
-  cd /tmp
-
-  # do something with the files!
-  # exit non-zero and the push will fail.
-}
-
-delete-remote-prefix() {
-  # this removes "remote: " that git prefixes hook output with client side
-  sed -u "s/^/"$'\e[1G'"/"
-}
-
-main | delete-remote-prefix
-```
-This is just a template but from here you could deploy, do builds, run checks, or something more creative.
-
-#### git remote
-
-Once you've made a command from the above and installed it as `git-receive-pack`, you can add a remote to the repositories you want to push from like this: 
-
-```
-$ git remote add cmd ssh://progrium@cmd.io/repo/path
-```
-
-The name of the remote can be anything you like, here it's `cmd`. You can also drop the username if you were previously. The repo path can be anything as well, perhaps use it to determine what to do in your pre-receive script. 
-
-Unfortunately, `git-receive-pack` is not sharable. Perhaps in the near future there will be more integrated support in Cmd.io for this pattern.
 
 ## What now?
 
