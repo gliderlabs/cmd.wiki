@@ -13,6 +13,8 @@ Some of these ideas might seem like just ad-hoc microservices. That might sugges
 
 Any off the shelf Slack notification CLI, use env for key. Share access or make tokens. Now shell scripts from anywhere can talk to Slack. Use Run API to make it a tiny web service.
 
+** Note from Anton: This can be done by anyone with a curl request look up slack bot notifications all they do is make a web call.
+
 ## Pipe file into repo
 
 Editing a file on a public repo requires cloning, editing, adding, committing, pushing, maybe opening PR. On GitHub, you have the GitHub API, which helps. But without that, you could set up a Cmd.io command that works like this:
