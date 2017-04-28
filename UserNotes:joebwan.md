@@ -101,7 +101,7 @@ $ echo $GOPATH
 $ echo $GOROOT
 
 ```
-... hmmm ... <catch-up-on-slack />
+... hmmm ... catch-up-on-slack ...
 ```
 $ make comlab dev
 make: *** No rule to make target `comlab'.  Stop.
