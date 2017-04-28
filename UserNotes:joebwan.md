@@ -67,3 +67,49 @@ $ ssh joebwan@alpha.cmd.io sandsofthehourglass
 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
  28 29 maximum runtime exceded
 ```
+***
+How can I set a description for my Command on :create requests?  After a quick review of the source it seems to be a minor patch:
+```
+$ git diff
+diff --git a/app/builtin/create.go b/app/builtin/create.go
+index 52f5780..7b3bbe2 100644
+--- a/app/builtin/create.go
++++ b/app/builtin/create.go
+@@ -48,6 +48,7 @@ var createCmd = func(sess cli.Session) *cobra.Command {
+                                Name:   args[0],
+                                User:   sess.User(),
+                                Source: string(source),
++                               Description: args[1],
+                        }
+ 
+                        if err := cmd.Build(); err != nil {
+```
+***
+How can I test this?  I'm new to 'go' but they're all the same right?
+```
+$ make
+GOOS=darwin GOARCH=amd64 \
+    go build -ldflags "-X main.Version=bd60d409e4bd33c6a4c60011bdb08764b9b18cab" -o build/darwin_amd64/cmd ./cmd/cmd
+cmd/cmd/modules.go:4:2: cannot find package "github.com/gliderlabs/cmd/app/builtin" in any of:
+	/usr/local/go/src/github.com/gliderlabs/cmd/app/builtin (from $GOROOT)
+	/Users/jberghof/go/src/github.com/gliderlabs/cmd/app/builtin (from $GOPATH)
+```
+... hmmm ...
+```
+$ echo $GOPATH
+
+$ echo $GOROOT
+
+```
+... hmmm ... <catch-up-on-slack />
+```
+$ make comlab dev
+make: *** No rule to make target `comlab'.  Stop.
+$ view Makefile 
+$ make dev
+comlab dev
+make: comlab: No such file or directory
+make: *** [dev] Error 1
+
+```
+... hmmm ...
