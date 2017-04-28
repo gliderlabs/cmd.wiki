@@ -1,4 +1,4 @@
-### 1) try a simple use case like sending a ping from an external network to my device specified by the REDOCTOBER env:
+A simple vpn/firewall troubleshooting case: send a ping from an external network to my device:
 ```
 $ cat onepingonly 
 #!cmd alpine bash
@@ -20,29 +20,79 @@ PING www.google.com (172.217.3.36): 56 data bytes
 round-trip min/avg/max = 1.648/1.648/1.648 ms
 ```
 ***
-### 2) same thing but try connecting on a specified port:
+Try connecting on a specific port:
 ```
-$ cat connectandgo 
+$ cat connectonport 
 #!cmd alpine bash
 #!/bin/bash
 telnet $REDOCTOBER $PORT <<HEREDOC
 quit
 HEREDOC
-echo "no errors for connectandgo" && exit 0
+echo "no errors for connectonport" && exit 0
 
-$ cat connectandgo | ssh joebwan@alpha.cmd.io :create connectandgo
+$ cat connectandgo | ssh joebwan@alpha.cmd.io :create connectonport
 Creating command... done
 
-$ ssh joebwan@alpha.cmd.io :env connectandgo set REDOCTOBER=www.google.com
-Setting REDOCTOBER on connectandgo... done
+$ ssh joebwan@alpha.cmd.io :env connectonport set REDOCTOBER=www.google.com
+Setting REDOCTOBER on connectonport... done
 
-$ ssh joebwan@alpha.cmd.io :env connectandgo set PORT=80
-Setting PORT on connectandgo... done
+$ ssh joebwan@alpha.cmd.io :env connectonport set PORT=80
+Setting PORT on connectonport... done
 
-$ ssh joebwan@alpha.cmd.io :env connectandgo
+$ ssh joebwan@alpha.cmd.io :env connectonport
 PORT:         80
 REDOCTOBER:   www.google.com
 
-$ ssh joebwan@alpha.cmd.io connectandgo 
-no errors for connectandgo
+$ ssh joebwan@alpha.cmd.io connectonport 
+no errors for connectonport
+```
+***
+How long can my script live?
+```
+$ cat sandsofthehourglass 
+#!cmd alpine bash
+#!/bin/bash
+alive="1"
+count="0"
+while [ $alive -gt 0 ] 
+do
+ sleep 1;
+ count=$[$count+1]
+ echo "$count"
+done
+
+$ cat sandsofthehourglass | ssh joebwan@alpha.cmd.io :create sandsofthehourglass 
+Creating command... done
+
+CS0884:joebwan jberghof$ ssh joebwan@alpha.cmd.io sandsofthehourglass 
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+maximum runtime exceded
 ```
