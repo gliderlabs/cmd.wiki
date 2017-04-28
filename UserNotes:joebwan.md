@@ -19,6 +19,6 @@ PING www.google.com (172.217.3.36): 56 data bytes
 1 packets transmitted, 1 packets received, 0% packet loss
 round-trip min/avg/max = 1.648/1.648/1.648 ms
 ```
-2) same thing bug try connecting on a specified port
+2) same thing but try connecting on a specified port
 ```
 ```
