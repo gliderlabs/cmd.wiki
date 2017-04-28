@@ -93,6 +93,13 @@ GOOS=darwin GOARCH=amd64 \
 cmd/cmd/modules.go:4:2: cannot find package "github.com/gliderlabs/cmd/app/builtin" in any of:
 	/usr/local/go/src/github.com/gliderlabs/cmd/app/builtin (from $GOROOT)
 	/Users/jberghof/go/src/github.com/gliderlabs/cmd/app/builtin (from $GOPATH)
+.
+.
+.
+cmd/cmd/cmd.go:6:2: cannot find package "github.com/mitchellh/panicwrap" in any of:
+	/usr/local/go/src/github.com/mitchellh/panicwrap (from $GOROOT)
+	/Users/jberghof/go/src/github.com/mitchellh/panicwrap (from $GOPATH)
+
 ```
 ... hmmm ...
 ```
