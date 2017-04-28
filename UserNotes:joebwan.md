@@ -64,7 +64,7 @@ done
 $ cat sandsofthehourglass | ssh joebwan@alpha.cmd.io :create sandsofthehourglass 
 Creating command... done
 
-CS0884:joebwan jberghof$ ssh joebwan@alpha.cmd.io sandsofthehourglass 
+$ ssh joebwan@alpha.cmd.io sandsofthehourglass 
 1
 2
 3
