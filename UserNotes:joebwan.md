@@ -9,7 +9,8 @@ Use cases to try/eval so far:
 
 * health checks?
 
-`$ cat onepingonly 
+`
+$ cat onepingonly 
 #!cmd alpine bash
 #!/bin/bash
 ping -c 1 $REDOCTOBER
@@ -23,6 +24,7 @@ PING www.google.com (172.217.3.36): 56 data bytes
 
 --- www.google.com ping statistics ---
 1 packets transmitted, 1 packets received, 0% packet loss
-round-trip min/avg/max = 1.648/1.648/1.648 ms`
+round-trip min/avg/max = 1.648/1.648/1.648 ms
+`
 
 * hmmm...
