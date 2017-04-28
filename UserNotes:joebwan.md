@@ -108,15 +108,29 @@ $ echo $GOPATH
 $ echo $GOROOT
 
 ```
-... hmmm ... catch-up-on-slack ...
+After catching up on slack #cmd:
 ```
 $ make comlab dev
 make: *** No rule to make target `comlab'.  Stop.
-$ view Makefile 
+$ view Makefile # and notice I actually want 'dev'
 $ make dev
 comlab dev
 make: comlab: No such file or directory
 make: *** [dev] Error 1
+```
+Search engines are our friends: https://github.com/gliderlabs/comlab
+```
+$ git clone https://github.com/gliderlabs/comlab.git
+Cloning into 'comlab'...
+remote: Counting objects: 189, done.
+remote: Total 189 (delta 0), reused 0 (delta 0), pack-reused 189
+Receiving objects: 100% (189/189), 44.67 KiB | 0 bytes/s, done.
+Resolving deltas: 100% (46/46), done.
+
+$ cd comlab && make install
+glide install
+make: glide: No such file or directory
+make: *** [install] Error 1
 
 ```
 ... hmmm ...
