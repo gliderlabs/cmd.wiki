@@ -1,4 +1,4 @@
-# 1) try a simple use case like sending a ping from an external network to my device specified by the REDOCTOBER env:
+### 1) try a simple use case like sending a ping from an external network to my device specified by the REDOCTOBER env:
 ```
 $ cat onepingonly 
 #!cmd alpine bash
@@ -20,7 +20,7 @@ PING www.google.com (172.217.3.36): 56 data bytes
 round-trip min/avg/max = 1.648/1.648/1.648 ms
 ```
 ***
-# 2) same thing but try connecting on a specified port:
+### 2) same thing but try connecting on a specified port:
 ```
 $ cat connectandgo 
 #!cmd alpine bash
