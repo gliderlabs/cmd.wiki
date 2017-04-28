@@ -30,7 +30,7 @@ quit
 HEREDOC
 echo "no errors for connectonport" && exit 0
 
-$ cat connectandgo | ssh joebwan@alpha.cmd.io :create connectonport
+$ cat connectonport | ssh joebwan@alpha.cmd.io :create connectonport
 Creating command... done
 
 $ ssh joebwan@alpha.cmd.io :env connectonport set REDOCTOBER=www.google.com
