@@ -13,3 +13,4 @@ Please use your Slack username in your page name.
 - [[UserNotes:vielmetti]]
 - [[UserNotes:yikaus]]
 - [[UserNotes:joebwan]]
+- [[UserNotes:chief]]
