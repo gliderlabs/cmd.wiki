@@ -52,13 +52,12 @@ How long can my script live?
 $ cat sandsofthehourglass 
 #!cmd alpine bash
 #!/bin/bash
-alive="1"
 count="0"
-while [ $alive -gt 0 ] 
+while [ "1" -gt 0 ] 
 do
  sleep 1;
  count=$[$count+1]
- echo "$count"
+ echo -n "$count "
 done
 
 $ cat sandsofthehourglass | ssh joebwan@alpha.cmd.io :create sandsofthehourglass 
