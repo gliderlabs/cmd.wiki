@@ -92,13 +92,13 @@ GOOS=darwin GOARCH=amd64 \
     go build -ldflags "-X main.Version=bd60d409e4bd33c6a4c60011bdb08764b9b18cab" -o build/darwin_amd64/cmd ./cmd/cmd
 cmd/cmd/modules.go:4:2: cannot find package "github.com/gliderlabs/cmd/app/builtin" in any of:
 	/usr/local/go/src/github.com/gliderlabs/cmd/app/builtin (from $GOROOT)
-	/Users/jberghof/go/src/github.com/gliderlabs/cmd/app/builtin (from $GOPATH)
+	~/go/src/github.com/gliderlabs/cmd/app/builtin (from $GOPATH)
 .
 .
 .
 cmd/cmd/cmd.go:6:2: cannot find package "github.com/mitchellh/panicwrap" in any of:
 	/usr/local/go/src/github.com/mitchellh/panicwrap (from $GOROOT)
-	/Users/jberghof/go/src/github.com/mitchellh/panicwrap (from $GOPATH)
+	~/go/src/github.com/mitchellh/panicwrap (from $GOPATH)
 
 ```
 ... hmmm ...
@@ -133,4 +133,60 @@ make: glide: No such file or directory
 make: *** [install] Error 1
 
 ```
-... hmmm ...
+Is this glide? https://github.com/Masterminds/glide.git
+```
+$ git clone https://github.com/Masterminds/glide.git
+Cloning into 'glide'...
+remote: Counting objects: 6255, done.
+remote: Compressing objects: 100% (2/2), done.
+remote: Total 6255 (delta 1), reused 0 (delta 0), pack-reused 6253
+Receiving objects: 100% (6255/6255), 2.12 MiB | 0 bytes/s, done.
+Resolving deltas: 100% (4070/4070), done.
+
+$ cd glide && make install
+go build -o glide -ldflags "-X main.version=v0.12.1-70-gc6e0ac9" glide.go
+glide.go:24:2: cannot find package "github.com/Masterminds/glide/action" in any of:
+	/usr/local/go/src/github.com/Masterminds/glide/action (from $GOROOT)
+	~/go/src/github.com/Masterminds/glide/action (from $GOPATH)
+glide.go:25:2: cannot find package "github.com/Masterminds/glide/cache" in any of:
+	/usr/local/go/src/github.com/Masterminds/glide/cache (from $GOROOT)
+	~/go/src/github.com/Masterminds/glide/cache (from $GOPATH)
+glide.go:26:2: cannot find package "github.com/Masterminds/glide/msg" in any of:
+	/usr/local/go/src/github.com/Masterminds/glide/msg (from $GOROOT)
+	~/go/src/github.com/Masterminds/glide/msg (from $GOPATH)
+glide.go:27:2: cannot find package "github.com/Masterminds/glide/path" in any of:
+	/usr/local/go/src/github.com/Masterminds/glide/path (from $GOROOT)
+	~/go/src/github.com/Masterminds/glide/path (from $GOPATH)
+glide.go:28:2: cannot find package "github.com/Masterminds/glide/repo" in any of:
+	/usr/local/go/src/github.com/Masterminds/glide/repo (from $GOROOT)
+	~/go/src/github.com/Masterminds/glide/repo (from $GOPATH)
+glide.go:29:2: cannot find package "github.com/Masterminds/glide/util" in any of:
+	/usr/local/go/src/github.com/Masterminds/glide/util (from $GOROOT)
+	~/go/src/github.com/Masterminds/glide/util (from $GOPATH)
+glide.go:31:2: cannot find package "github.com/codegangsta/cli" in any of:
+	/usr/local/go/src/github.com/codegangsta/cli (from $GOROOT)
+	~/go/src/github.com/codegangsta/cli (from $GOPATH)
+make: *** [build] Error 1
+```
+Apparently I don't have my go env up to the standard:
+```
+$ mkdir -p ~/go/src/github.com/Masterminds
+$ cd ~/go/src/github.com/Masterminds
+$ ln -s ~/development/git/glide
+$ make install
+go build -o glide -ldflags "-X main.version=v0.12.1-70-gc6e0ac9" glide.go
+glide.go:31:2: cannot find package "github.com/codegangsta/cli" in any of:
+	/usr/local/go/src/github.com/codegangsta/cli (from $GOROOT)
+	~/go/src/github.com/codegangsta/cli (from $GOPATH)
+make: *** [build] Error 1
+```
+After round 2 with codegangsta/cli, glide appears to be installed:
+```
+$ cd ../glide && make clean install
+rm -f ./glide.test
+rm -f ./glide
+rm -rf ./dist
+go build -o glide -ldflags "-X main.version=v0.12.1-70-gc6e0ac9" glide.go
+install -d /usr/local/bin/
+install -m 755 ./glide /usr/local/bin/glide
+```
