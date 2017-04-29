@@ -190,3 +190,65 @@ go build -o glide -ldflags "-X main.version=v0.12.1-70-gc6e0ac9" glide.go
 install -d /usr/local/bin/
 install -m 755 ./glide /usr/local/bin/glide
 ```
+OK - let's try building cmd again:
+```
+$ make clean build
+CS0884:cmd jberghof$ make clean build 2>&1 | grep "cannot find package" | sort
+app/builtin/tokens.go:7:2: cannot find package "github.com/satori/go.uuid" in any of:
+app/cmd/log.go:12:2: cannot find package "github.com/spf13/cast" in any of:
+app/cmd/ssh.go:13:2: cannot find package "github.com/patrickmn/go-cache" in any of:
+app/console/billing.go:11:2: cannot find package "github.com/goware/emailx" in any of:
+app/console/billing.go:12:2: cannot find package "github.com/leekchan/accounting" in any of:
+app/console/billing.go:9:2: cannot find package "github.com/gliderlabs/comlab/pkg/events" in any of:
+app/console/user.go:10:2: cannot find package "github.com/mitchellh/mapstructure" in any of:
+app/core/core.go:14:2: cannot find package "github.com/docker/docker/api/types" in any of:
+app/core/core.go:15:2: cannot find package "github.com/docker/docker/api/types/container" in any of:
+app/core/core.go:16:2: cannot find package "github.com/docker/docker/client" in any of:
+app/core/core.go:17:2: cannot find package "github.com/docker/docker/pkg/stdcopy" in any of:
+app/core/core.go:18:2: cannot find package "github.com/docker/go-units" in any of:
+app/core/core.go:21:2: cannot find package "github.com/pkg/errors" in any of:
+app/runapi/web.go:14:2: cannot find package "github.com/gorilla/websocket" in any of:
+app/store/dynamodb/cmd.go:10:2: cannot find package "github.com/guregu/dynamo" in any of:
+app/store/dynamodb/cmd.go:6:2: cannot find package "github.com/aws/aws-sdk-go/aws" in any of:
+app/store/dynamodb/cmd.go:7:2: cannot find package "github.com/aws/aws-sdk-go/service/dynamodb" in any of:
+app/store/dynamodb/cmd.go:8:2: cannot find package "github.com/aws/aws-sdk-go/service/dynamodb/dynamodbattribute" in any of:
+app/store/dynamodb/com.go:5:2: cannot find package "github.com/aws/aws-sdk-go/aws/credentials" in any of:
+app/store/dynamodb/com.go:6:2: cannot find package "github.com/aws/aws-sdk-go/aws/session" in any of:
+app/store/dynamodb/migrations.go:14:2: cannot find package "github.com/cenkalti/backoff" in any of:
+app/store/dynamodb/util.go:10:2: cannot find package "github.com/aws/aws-sdk-go/aws/awserr" in any of:
+cmd/cmd/cmd.go:6:2: cannot find package "github.com/mitchellh/panicwrap" in any of:
+lib/access/access.go:7:2: cannot find package "github.com/google/go-github/github" in any of:
+lib/access/access.go:8:2: cannot find package "github.com/gregjones/httpcache" in any of:
+lib/access/access.go:9:2: cannot find package "golang.org/x/oauth2" in any of:
+lib/agentproxy/agentproxy.go:15:2: cannot find package "github.com/gliderlabs/ssh" in any of:
+lib/agentproxy/agentproxy.go:16:2: cannot find package "github.com/inconshreveable/muxado" in any of:
+lib/agentproxy/agentproxy.go:17:2: cannot find package "golang.org/x/crypto/ssh" in any of:
+lib/cli/cli.go:8:2: cannot find package "github.com/spf13/cobra" in any of:
+lib/cli/util.go:9:2: cannot find package "github.com/mgutz/ansi" in any of:
+lib/crypto/crypto.go:11:2: cannot find package "github.com/gliderlabs/comlab/pkg/com" in any of:
+lib/crypto/crypto.go:9:2: cannot find package "golang.org/x/crypto/nacl/secretbox" in any of:
+lib/daemon/daemon.go:11:2: cannot find package "github.com/gliderlabs/comlab/pkg/com/viper" in any of:
+lib/daemon/daemon.go:15:2: cannot find package "github.com/thejerf/suture" in any of:
+lib/docker/docker.go:13:2: cannot find package "github.com/gliderlabs/comlab/pkg/log" in any of:
+lib/mailgun/mailgun.go:5:2: cannot find package "gopkg.in/mailgun/mailgun-go.v1" in any of:
+lib/sentry/sentry.go:13:2: cannot find package "github.com/maruel/panicparse/stack" in any of:
+lib/sentry/sentry.go:9:2: cannot find package "github.com/getsentry/raven-go" in any of:
+lib/slack/slack.go:5:2: cannot find package "github.com/nlopes/slack" in any of:
+lib/stripe/com.go:5:2: cannot find package "github.com/stripe/stripe-go" in any of:
+lib/stripe/stripe.go:6:2: cannot find package "github.com/stripe/stripe-go/client" in any of:
+lib/web/com.go:7:2: cannot find package "github.com/facebookgo/httpdown" in any of:
+lib/web/service.go:9:2: cannot find package "github.com/gorilla/context" in any of:
+lib/web/web.go:11:2: cannot find package "github.com/gorilla/sessions" in any of:
+```
+Remember reading something about glide being the package manager thingy...
+```
+$ glide install
+.
+.
+.
+```
+That looks better but I see some errors telling me to "update."
+```
+$ glide update && glide install # because why not?
+```
+Still "cannot find package ... " so I'm going with hmmm for now.
