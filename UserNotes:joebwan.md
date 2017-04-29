@@ -251,4 +251,4 @@ That looks better but I see some errors telling me to "update."
 ```
 $ glide update && glide install # because why not?
 ```
-Still "cannot find package ... " so I'm going with hmmm for now.
+Still "cannot find package ... " so I'm accepting failure on my attempt to build from source with a hmmmmm for now.
