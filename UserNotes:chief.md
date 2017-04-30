@@ -56,6 +56,6 @@ secret_key = "somesupersecrettextorsomething"
 * Run `glide install`
 * Run `make dynamodb`, this will start a local dynamodb instance for testing in the foreground
 * Open a new terminal session and `make clean && make build` to build `cmd`
-* Start the daemon: `./build/<your_os_your_arch/cmd ./dev/dev/toml
+* Start the daemon: `./build/<your_os_your_arch/cmd ./dev/dev/toml`
 * Open web browser to `http://localhost/register` to register yourself a test account
 
