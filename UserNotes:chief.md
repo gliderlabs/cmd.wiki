@@ -41,7 +41,7 @@ To obtain a test API key for Stripe, head over to their [dashboard](https://dash
 Add the following stanza to your `dev/dev.toml`, or `.env` etc.
 ```
 [stripe]
-secret_key = "sk_test_8Soejw3QyLzfKoqnn2mJFg5i"
+secret_key = "sk_test_8SddfdfasdfsdfzfKoqnn2mJFg5i"
 ```
 
 ### Crypto
