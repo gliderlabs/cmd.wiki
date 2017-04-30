@@ -15,7 +15,7 @@
 
 ### Auth0
 Authentication is done through auth0. To develop locally, you will need to create a mock client app in the auth0 dashboard. 
-When creating a client, you may choose the "web application" type. To enable API access, go to your account profile page, and then under `advanced settings`, look for `Enable APIs Section` and make sure that it's turned on. You'll need to add the GitHub social integration into your client. Be sure to test it to ensure the login flow is working. 
+When creating a client, you may choose the "web application" type. To enable API access, go to your account profile page, and then under [advanced settings](https://manage.auth0.com/#/account/advanced), look for `Enable APIs Section` and make sure that it's turned on. You'll need to add the GitHub social integration into your client. Be sure to test it to ensure the login flow is working. 
 
 #### Helpful Links
 * [Set up a Client Credentials Grant using Dashboard](https://auth0.com/docs/api-auth/config/using-the-auth0-dashboard)
@@ -67,4 +67,3 @@ gh_token = "2asdfa8fal9820u43lkafs09f039e8a434"
 * `docker pull gliderlabs/ssh-agent-proxy`
 * Start the daemon: `./build/<your_os_your_arch/cmd ./dev/dev/toml`
 * Open web browser to `http://localhost/register` to register yourself a test account
-
