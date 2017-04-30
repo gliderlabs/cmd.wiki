@@ -64,6 +64,7 @@ gh_token = "2asdfa8fal9820u43lkafs09f039e8a434"
 * Run `glide install`
 * Run `make dynamodb`, this will start a local dynamodb instance for testing in the foreground
 * Open a new terminal session and `make clean && make build` to build `cmd`
+* `docker pull gliderlabs/ssh-agent-proxy`
 * Start the daemon: `./build/<your_os_your_arch/cmd ./dev/dev/toml`
 * Open web browser to `http://localhost/register` to register yourself a test account
 
