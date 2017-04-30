@@ -52,6 +52,14 @@ Add the following stanza to your `dev/dev.toml`, or `.env` etc.
 secret_key = "somesupersecrettextorsomething"
 ```
 
+### GitHub API
+Create a personal access token in the GitHub UI, make sure it has read access.
+
+```
+[access]
+gh_token = "2asdfa8fal9820u43lkafs09f039e8a434"
+```
+
 ### Install Software Requirements
 * Run `glide install`
 * Run `make dynamodb`, this will start a local dynamodb instance for testing in the foreground
