@@ -15,9 +15,17 @@
 ## Setup
 
 ### Auth0
-Authentication is done through auth0. To develop locally, you will need to create a mock app in the auth0 dashboard. 
+Authentication is done through auth0. To develop locally, you will need to create a mock client app in the auth0 dashboard. 
+When creating a client, you may choose the "web application" type. To enable API access, go to your account profile page, and then under `advanced settings`, look for `Enable APIs Section` and make sure that it's turned on. You'll need to add the GitHub social integration into your client. Be sure to test it to ensure the login flow is working. 
 
+#### Helpful Links
+* [Set up a Client Credentials Grant using Dashboard](https://auth0.com/docs/api-auth/config/using-the-auth0-dashboard)
+* [Connect your app to GitHub](https://auth0.com/docs/connections/social/github)
+* [Auth0 Management Token](https://auth0.com/docs/api/management/v2/tokens)
+
+#### `dev/dev.toml` Changes
 The `cmd` config file should look something like this for `auth0`:
+(note, you may also use an `.env` file to inject these values into viper)
 
 ```
 [auth0]
