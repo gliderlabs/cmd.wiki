@@ -253,4 +253,4 @@ $ glide update && glide install # because why not?
 ```
 Still "cannot find package ... " so I'm accepting failure on my attempt to build from source with a hmmmmm for now.
 ***
-Pulled latest and followed these helpful notes: 
+Pulled latest and followed these helpful notes: https://github.com/gliderlabs/cmd/wiki/UserNotes%3Achief
