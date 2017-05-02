@@ -255,4 +255,16 @@ Still "cannot find package ... " so I'm accepting failure on my attempt to build
 ***
 Pulled latest and followed these helpful notes: https://github.com/gliderlabs/cmd/wiki/UserNotes%3Achief
 ***
-Still missing some packages- either my glide or go install is off.  More troubleshooting later.
+```
+$ make dep && make build # OOPS -habit - Note: no "dependencies" target
+make: *** No rule to make target `dep'.  Stop.
+$ make clean && make build
+rm -rf build
+GOOS=darwin GOARCH=amd64 \
+    go build -ldflags "-X main.Version=3f7bcc952a938aa9405a77d2a0557a5cd50dddf9" -o build/darwin_amd64/cmd ./cmd/cmd
+cmd/cmd/cmd.go:6:2: cannot find package "github.com/mitchellh/panicwrap" in any of:
+	/usr/local/Cellar/go/1.8.1/libexec/src/github.com/mitchellh/panicwrap (from $GOROOT)
+	/Users/jberghof/go/src/github.com/mitchellh/panicwrap (from $GOPATH)
+make: *** [build/darwin_amd64/cmd] Error 1
+```
+Still missing dependency packages- either my glide or go install is off.  More troubleshooting later.
