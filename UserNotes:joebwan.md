@@ -3,15 +3,15 @@ A simple vpn/firewall troubleshooting case: send a ping from an external network
 $ cat onepingonly 
 #!cmd alpine bash
 #!/bin/bash
-ping -c 1 $REDOCTOBER
+ping -c 1 $MYHOST
 
-$ cat onepingonly | ssh joebwan@alpha.cmd.io :create hunt:onepingonly
+$ cat onepingonly | ssh joebwan@alpha.cmd.io :create onepingonly
 Creating command... done
 
-$ ssh joebwan@alpha.cmd.io :env hunt:onepingonly set REDOCTOBER=www.google.com
-Setting REDOCTOBER on hunt:onepingonly... done
+$ ssh joebwan@alpha.cmd.io :env onepingonly set MYHOST=www.google.com
+Setting MYHOST on onepingonly... done
 
-$ ssh joebwan@alpha.cmd.io hunt:onepingonly 
+$ ssh joebwan@alpha.cmd.io onepingonly 
 PING www.google.com (172.217.3.36): 56 data bytes
 64 bytes from 172.217.3.36: seq=0 ttl=47 time=1.648 ms
 
@@ -25,7 +25,7 @@ Try connecting on a specific port:
 $ cat connectonport 
 #!cmd alpine bash
 #!/bin/bash
-telnet $REDOCTOBER $PORT <<HEREDOC
+telnet $MYHOST $PORT <<HEREDOC
 quit
 HEREDOC
 echo "no errors for connectonport" && exit 0
@@ -33,15 +33,15 @@ echo "no errors for connectonport" && exit 0
 $ cat connectonport | ssh joebwan@alpha.cmd.io :create connectonport
 Creating command... done
 
-$ ssh joebwan@alpha.cmd.io :env connectonport set REDOCTOBER=www.google.com
-Setting REDOCTOBER on connectonport... done
+$ ssh joebwan@alpha.cmd.io :env connectonport set MYHOST=www.google.com
+Setting MYHOST on connectonport... done
 
 $ ssh joebwan@alpha.cmd.io :env connectonport set PORT=80
 Setting PORT on connectonport... done
 
 $ ssh joebwan@alpha.cmd.io :env connectonport
 PORT:         80
-REDOCTOBER:   www.google.com
+MYHOST:   www.google.com
 
 $ ssh joebwan@alpha.cmd.io connectonport 
 no errors for connectonport
@@ -68,24 +68,7 @@ $ ssh joebwan@alpha.cmd.io sandsofthehourglass
  28 29 maximum runtime exceded
 ```
 ***
-How can I set a description for my Command on :create requests?  After a quick review of the source it seems to be a minor patch:
-```
-$ git diff
-diff --git a/app/builtin/create.go b/app/builtin/create.go
-index 52f5780..7b3bbe2 100644
---- a/app/builtin/create.go
-+++ b/app/builtin/create.go
-@@ -48,6 +48,7 @@ var createCmd = func(sess cli.Session) *cobra.Command {
-                                Name:   args[0],
-                                User:   sess.User(),
-                                Source: string(source),
-+                               Description: args[1],
-                        }
- 
-                        if err := cmd.Build(); err != nil {
-```
-***
-How can I test this?  I'm new to 'go' but they're all the same right?
+I'm new to 'go' but they're all the same right?
 ```
 # I'm using a mac - linux/winders will require different install/setup
 $ brew install golang
