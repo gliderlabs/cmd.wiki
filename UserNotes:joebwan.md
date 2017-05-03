@@ -87,6 +87,7 @@ index 52f5780..7b3bbe2 100644
 ***
 How can I test this?  I'm new to 'go' but they're all the same right?
 ```
+# I'm using a mac - linux/winders will require different install/setup
 $ brew install golang
 $ brew install glide
 $ PROPER=~/go/src/github.com/gliderlabs; mkdir -p $PROPER && mv ~/my_git_projects_dir/cmd $PROPER/
