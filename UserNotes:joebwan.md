@@ -95,4 +95,6 @@ mkdir -p $PROPER && mv ~/my_git_projects_dir/cmd $PROPER/
 $ glide install
 $ make clean && make build
 ```
-NOTE: Until I moved the cmd.git directory under the expected ~/go/src/github.com/gliderlabs location I was *plagued* by missing packages.  
+NOTE: Until I moved the cmd.git directory under the expected ~/go/src/github.com/gliderlabs location I was *plagued* by missing packages.
+***
+https://github.com/gliderlabs/cmd/wiki/UserNotes%3Achief has good high-level info on all of the various auth0, token, etc. deps for setting up your environment.  At the moment there is lots of activity in the #cmd slack channel on local dev/testing.  Be sure to check in there too.
