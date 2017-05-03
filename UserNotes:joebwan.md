@@ -90,7 +90,8 @@ How can I test this?  I'm new to 'go' but they're all the same right?
 # I'm using a mac - linux/winders will require different install/setup
 $ brew install golang
 $ brew install glide
-$ PROPER=~/go/src/github.com/gliderlabs; mkdir -p $PROPER && mv ~/my_git_projects_dir/cmd $PROPER/
+$ PROPER=~/go/src/github.com/gliderlabs; \
+mkdir -p $PROPER && mv ~/my_git_projects_dir/cmd $PROPER/
 $ glide install
 $ make clean && make build
 ```
