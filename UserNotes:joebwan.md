@@ -90,10 +90,13 @@ How can I test this?  I'm new to 'go' but they're all the same right?
 # I'm using a mac - linux/winders will require different install/setup
 $ brew install golang
 $ brew install glide
-$ PROPER=~/go/src/github.com/gliderlabs; \                 ## These could have been replaced with cloning to the expected
-mkdir -p $PROPER && mv ~/my_git_projects_dir/cmd $PROPER/  ## location with something similar to: 
-                                                           ## git clone $URI ~/github.com/go/src/github.com/gliderlabs/cmd
-$ glide install
+
+## These could have been replaced with cloning 
+## to the expected location with something similar to: 
+## $ git clone $URI ~/github.com/go/src/github.com/gliderlabs/cmd
+$ PROPER=~/go/src/github.com/gliderlabs
+$ mkdir -p $PROPER && mv $my_git_projects_dir/cmd $PROPER/
+$ cd $PROPER/cmd && glide install
 $ make clean && make build
 ```
 NOTE: Until I moved the cmd.git directory under the expected ~/go/src/github.com/gliderlabs location I was *plagued* by missing packages.
