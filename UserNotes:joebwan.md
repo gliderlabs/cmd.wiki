@@ -71,12 +71,16 @@ $ ssh joebwan@alpha.cmd.io sandsofthehourglass
 # Dev Locally (for mac)
 _I'm new to 'go' but they're all the same right?_
 ```
+### prep
 $ GLIDERLABS=~/go/src/github.com/gliderlabs
 $ mkdir -p $GLIDERLABS && cd $GLIDERLABS
+### clone the project
 $ git clone git@github.com:gliderlabs/cmd.git && cd cmd
-$ brew tap
-$ brew bundle
-$ glide install
+### get go, glide, etc.
+$ brew tap && brew bundle
+### get the go libs required for cmd.io
+$ glide install  
+### build to verify sanity
 $ make clean && make build
 ```
 NOTE: 
