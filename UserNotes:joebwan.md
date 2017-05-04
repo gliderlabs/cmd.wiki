@@ -79,7 +79,7 @@ $ git clone git@github.com:gliderlabs/cmd.git && cd cmd
 ### get go, glide, etc.
 $ brew tap && brew bundle
 ### get the go libs required for cmd.io
-$ glide install  
+$ glide install -v
 ### build to verify sanity
 $ make clean && make build
 ```
