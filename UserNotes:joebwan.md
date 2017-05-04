@@ -75,16 +75,11 @@ $ GLIDERLABS=~/go/src/github.com/gliderlabs
 $ mkdir -p $GLIDERLABS && cd $GLIDERLABS
 $ git clone git@github.com:gliderlabs/cmd.git && cd cmd
 $ brew tap
-homebrew/bundle
-homebrew/core
-homebrew/dupes
 $ brew bundle
-Installing go
-Installing glide
-Installing make
 $ glide install
 $ make clean && make build
 ```
-NOTE: Until I moved the cmd.git directory under the expected ~/go/src/github.com/gliderlabs location I was *plagued* by missing packages.
+NOTE: 
+Be sure to clone the cmd.git directory under the expected ~/go/src/github.com/gliderlabs location - until I did that I was *plagued* by missing packages.
 ***
 https://github.com/gliderlabs/cmd/wiki/UserNotes%3Achief has good high-level info on all of the various auth0, git hub token... etc. deps for setting up your environment.
