@@ -68,20 +68,23 @@ $ ssh joebwan@alpha.cmd.io sandsofthehourglass
  28 29 maximum runtime exceded
 ```
 ***
-I'm new to 'go' but they're all the same right?
+# Dev Locally (for mac)
+_I'm new to 'go' but they're all the same right?_
 ```
-# I'm using a mac - linux/winders will require different install/setup
-$ brew install golang
-$ brew install glide
-
-## These could have been replaced with cloning 
-## to the expected location with something similar to: 
-## $ git clone $URI ~/github.com/go/src/github.com/gliderlabs/cmd
-$ PROPER=~/go/src/github.com/gliderlabs
-$ mkdir -p $PROPER && mv $my_git_projects_dir/cmd $PROPER/
-$ cd $PROPER/cmd && glide install
+$ GLIDERLABS=~/go/src/github.com/gliderlabs
+$ mkdir -p $GLIDERLABS && cd $GLIDERLABS
+$ git clone git@github.com:gliderlabs/cmd.git && cd cmd
+$ brew tap
+homebrew/bundle
+homebrew/core
+homebrew/dupes
+$ brew bundle
+Installing go
+Installing glide
+Installing make
+$ glide install
 $ make clean && make build
 ```
 NOTE: Until I moved the cmd.git directory under the expected ~/go/src/github.com/gliderlabs location I was *plagued* by missing packages.
 ***
-https://github.com/gliderlabs/cmd/wiki/UserNotes%3Achief has good high-level info on all of the various auth0, git hub token... etc. deps for setting up your environment.  At the moment there is lots of activity in the #cmd slack channel on local dev/testing.  Be sure to check in there too.
+https://github.com/gliderlabs/cmd/wiki/UserNotes%3Achief has good high-level info on all of the various auth0, git hub token... etc. deps for setting up your environment.
