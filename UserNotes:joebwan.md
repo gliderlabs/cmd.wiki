@@ -91,7 +91,6 @@ https://github.com/gliderlabs/cmd/wiki/UserNotes%3Achief has good high-level inf
 ## Testing locally - where are the tests?
 ```
 $ grep -r Test app/* cmd/* hacks/* lib/* pkg/* | sort
-app/builtin/create_test.go:func TestIssue142(t *testing.T) {
 app/core/core_test.go:func TestCmdPull(t *testing.T) {
 app/core/core_test.go:func TestHasAccess(t *testing.T) {
 app/core/core_test.go:func TestMakeBuildCtx(t *testing.T) {
