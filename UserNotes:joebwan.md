@@ -88,6 +88,7 @@ Be sure to clone the cmd.git directory under the expected ~/go/src/github.com/gl
 ***
 https://github.com/gliderlabs/cmd/wiki/UserNotes%3Achief has good high-level info on all of the various auth0, git hub token... etc. deps for setting up your environment.
 ***
+Now I want to write a test for a solution that addresses issue #142.  
 ## Testing locally - where are the tests?
 ```
 $ grep -r Test app/* cmd/* hacks/* lib/* pkg/* | sort
@@ -102,3 +103,4 @@ app/store/dynamodb/migrations_test.go:func TestSchemaV2(t *testing.T) {
 app/store/dynamodb/token_test.go:func TestTokenBackend(t *testing.T) {
 lib/crypto/crypto_test.go:func TestCrypto(t *testing.T) {
 ```
+Minor edits to TestCmdBackend show that the issue is rooted in create.go.
