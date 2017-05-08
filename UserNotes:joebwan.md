@@ -87,3 +87,19 @@ NOTE:
 Be sure to clone the cmd.git directory under the expected ~/go/src/github.com/gliderlabs location - until I did that I was *plagued* by missing packages.
 ***
 https://github.com/gliderlabs/cmd/wiki/UserNotes%3Achief has good high-level info on all of the various auth0, git hub token... etc. deps for setting up your environment.
+***
+## Testing locally - where are the tests?
+```
+$ grep -r Test app/* cmd/* hacks/* lib/* pkg/* | sort
+app/builtin/create_test.go:func TestIssue142(t *testing.T) {
+app/core/core_test.go:func TestCmdPull(t *testing.T) {
+app/core/core_test.go:func TestHasAccess(t *testing.T) {
+app/core/core_test.go:func TestMakeBuildCtx(t *testing.T) {
+app/core/core_test.go:func TestParseSource(t *testing.T) {
+app/store/dynamodb/cmd_test.go:func TestCmdBackend(t *testing.T) {
+app/store/dynamodb/migrations_test.go:func TestAllMigrations(t *testing.T) {
+app/store/dynamodb/migrations_test.go:func TestMigrateApply(t *testing.T) {
+app/store/dynamodb/migrations_test.go:func TestSchemaV2(t *testing.T) {
+app/store/dynamodb/token_test.go:func TestTokenBackend(t *testing.T) {
+lib/crypto/crypto_test.go:func TestCrypto(t *testing.T) {
+```
