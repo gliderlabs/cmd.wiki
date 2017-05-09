@@ -88,7 +88,7 @@ Be sure to clone the cmd.git directory under the expected ~/go/src/github.com/gl
 ***
 https://github.com/gliderlabs/cmd/wiki/UserNotes%3Achief has good high-level info on all of the various auth0, git hub token... etc. deps for setting up your environment.
 ***
-Now I want to write a test for a solution that addresses issue #142.  
+Now I want to write a test for a solution that addresses [issue #142](https://github.com/gliderlabs/cmd/issues/142).  
 ## Testing locally - where are the tests?
 ```
 $ grep -r Test app/* cmd/* hacks/* lib/* pkg/* | sort
