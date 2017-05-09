@@ -111,7 +111,7 @@ t.Run("Put", func(t *testing.T) {
 		User: "user",
 		Name: "cmd",
 	}))
-	*// set a description and "Put"*
+	// *** set a description and "Put" ***
 	assert.NoError(t, c.Put("user", "cmd-with-desc", &core.Command{
 		User: "user",
 		Name: "cmd-with-desc",
@@ -130,7 +130,7 @@ t.Run("List", func(t *testing.T) {
 		assert.Equal(t, "user", cmd.User,
 			"Result should only contain commands owned by 'user'")
 	}
-	*// check that the description was saved with "List"*
+	// *** check that the description was saved with "List" ***
 	assert.NotNil(t, c.Get("user", "cmd-with-desc"))
 	assert.EqualValues(t, c.Get("user", "cmd-with-desc").Description, "issue 142")
 })
