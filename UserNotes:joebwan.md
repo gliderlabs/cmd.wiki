@@ -104,3 +104,5 @@ app/store/dynamodb/token_test.go:func TestTokenBackend(t *testing.T) {
 lib/crypto/crypto_test.go:func TestCrypto(t *testing.T) {
 ```
 Minor edits to TestCmdBackend show that the issue is rooted in create.go.
+***
+No test covers create.go yet - I'll follow popular convention and it to app/builtin/builtin_test.go
