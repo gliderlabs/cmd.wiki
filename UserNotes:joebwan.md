@@ -130,7 +130,7 @@ t.Run("List", func(t *testing.T) {
 		assert.Equal(t, "user", cmd.User,
 			"Result should only contain commands owned by 'user'")
 	}
-	// *** check that the description was saved with "List" ***
+	// *** use "List" to check that the description was saved ***
 	assert.NotNil(t, c.Get("user", "cmd-with-desc"))
 	assert.EqualValues(t, c.Get("user", "cmd-with-desc").Description, "issue 142")
 })
