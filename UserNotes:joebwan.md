@@ -105,5 +105,18 @@ app/store/dynamodb/token_test.go:func TestTokenBackend(t *testing.T) {
 lib/crypto/crypto_test.go:func TestCrypto(t *testing.T) {
 ```
 Minor edits to TestCmdBackend show that the issue is rooted in create.go.
+```
+	t.Run("Put", func(t *testing.T) {
+		assert.NoError(t, c.Put("user", "cmd", &core.Command{
+			User: "user",
+			Name: "cmd",
+		}))
+*		assert.NoError(t, c.Put("user", "cmd-with-desc", &core.Command{
+			User: "user",
+			Name: "cmd-with-desc",
+			Description: "issue 142",
+		})) *
+	})
+```
 ***
 No test covers create.go yet - I'll follow popular convention and it to app/builtin/builtin_test.go
