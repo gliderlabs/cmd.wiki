@@ -105,35 +105,7 @@ app/store/dynamodb/token_test.go:func TestTokenBackend(t *testing.T) {
 lib/crypto/crypto_test.go:func TestCrypto(t *testing.T) {
 ```
 Minor edits to TestCmdBackend show that the issue is rooted in create.go.
-```
-t.Run("Put", func(t *testing.T) {
-	assert.NoError(t, c.Put("user", "cmd", &core.Command{
-		User: "user",
-		Name: "cmd",
-	}))
-	// *** set a description and "Put" ***
-	assert.NoError(t, c.Put("user", "cmd-with-desc", &core.Command{
-		User: "user",
-		Name: "cmd-with-desc",
-		Description: "issue 142",
-	}))
-})
-...
-t.Run("List", func(t *testing.T) {
-	assert.NoError(t, c.Put("user2", "cmd", &core.Command{
-		User: "user2",
-		Name: "cmd",
-	}))
-	cmds := c.List("user")
-	assert.NotNil(t, cmds)
-	for _, cmd := range cmds {
-		assert.Equal(t, "user", cmd.User,
-			"Result should only contain commands owned by 'user'")
-	}
-	// *** use "List" to check that the description was saved ***
-	assert.NotNil(t, c.Get("user", "cmd-with-desc"))
-	assert.EqualValues(t, c.Get("user", "cmd-with-desc").Description, "issue 142")
-})
-```
 ***
-No test covers create.go yet - I'll follow popular convention and it to app/builtin/builtin_test.go
+No test covers create.go yet - [cobra_test.go](https://github.com/spf13/cobra/blob/master/cobra_test.go) has good examples for testing commands that I'll borrow from.
+***
+Meanwhile I'm also reading up on [Effective Go](https://golang.org/doc/effective_go.html)
