@@ -90,6 +90,7 @@ Be sure to clone the cmd.git directory under the expected ~/go/src/github.com/gl
 ***
 Now I want to write a test for a solution that addresses [issue #142](https://github.com/gliderlabs/cmd/issues/142).  
 ## Testing locally - where are the tests?
+Don't forget to read [these notes](https://golang.org/pkg/testing/) from golang.org
 ```
 $ grep -r Test app/* cmd/* hacks/* lib/* pkg/* | sort
 app/core/core_test.go:func TestCmdPull(t *testing.T) {
