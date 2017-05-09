@@ -86,7 +86,7 @@ $ make clean && make build
 NOTE: 
 Be sure to clone the cmd.git directory under the expected ~/go/src/github.com/gliderlabs location - until I did that I was *plagued* by missing packages.
 ***
-https://github.com/gliderlabs/cmd/wiki/UserNotes%3Achief has good high-level info on all of the various auth0, git hub token... etc. deps for setting up your environment.
+[UserNotes:chief](https://github.com/gliderlabs/cmd/wiki/UserNotes%3Achief) has good high-level info on all of the various auth0, git hub token... etc. deps for setting up your environment.
 ***
 Now I want to write a test for a solution that addresses [issue #142](https://github.com/gliderlabs/cmd/issues/142).  
 ## Testing locally - where are the tests?
