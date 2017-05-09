@@ -111,11 +111,29 @@ Minor edits to TestCmdBackend show that the issue is rooted in create.go.
 			User: "user",
 			Name: "cmd",
 		}))
-*		assert.NoError(t, c.Put("user", "cmd-with-desc", &core.Command{
+		// set a description and "Put"
+		assert.NoError(t, c.Put("user", "cmd-with-desc", &core.Command{
 			User: "user",
 			Name: "cmd-with-desc",
 			Description: "issue 142",
-		})) *
+		}))
+	})
+...
+	t.Run("List", func(t *testing.T) {
+		assert.NoError(t, c.Put("user2", "cmd", &core.Command{
+			User: "user2",
+			Name: "cmd",
+		}))
+
+		cmds := c.List("user")
+		assert.NotNil(t, cmds)
+		for _, cmd := range cmds {
+			assert.Equal(t, "user", cmd.User,
+				"Result should only contain commands owned by 'user'")
+		}
+		// check that the description was saved with "List"
+		assert.NotNil(t, c.Get("user", "cmd-with-desc"))
+		assert.EqualValues(t, c.Get("user", "cmd-with-desc").Description, "issue 142")
 	})
 ```
 ***
