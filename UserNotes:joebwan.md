@@ -106,6 +106,34 @@ lib/crypto/crypto_test.go:func TestCrypto(t *testing.T) {
 ```
 Minor edits to TestCmdBackend show that the issue is rooted in create.go.
 ***
-No test covers create.go yet - [cobra_test.go](https://github.com/spf13/cobra/blob/master/cobra_test.go) has good examples for testing commands that I'll borrow from.
+No test covers create.go yet - [cobra_test.go](https://github.com/spf13/cobra/blob/master/cobra_test.go) has good examples for testing commands that I'll borrow from.  
 ***
-Meanwhile I'm also reading up on [Effective Go](https://golang.org/doc/effective_go.html)
+Until then I can use `make dev` to run functional tests locally:
+```
+$ make dev
+docker-compose -f dev/services.yml up -d
+dev_dynamodb_1 is up-to-date
+./dev/deps.sh
+comlab dev
+make: comlab: No such file or directory
+make: *** [dev] Error 1
+```
+... Fix this error by including GOPATH/bin in your PATH:
+```
+$ export PATH="$PATH:$GOPATH/bin"
+$ make dev
+docker-compose -f dev/services.yml up -d
+dev_dynamodb_1 is up-to-date
+./dev/deps.sh
+comlab dev
+2017/05/10 08:53:35 New build: 13.091301775s
+08:53:35.331 [docker] using env client
+08:53:36.032 [dynamodb] skipping unsupported dynamodb-local operation operation=setTableVersion
+08:53:36.087 [dynamodb] applying migrations to dynamodb-local
+08:53:36.170 [dynamodb] migrating items=0
+08:53:36.170 [dynamodb] skipping unsupported dynamodb-local operation operation=setTableVersion
+08:53:36.170 [web] listening on 127.0.0.1:8080
+08:53:36.172 [ssh] listening on 127.0.0.1:2223
+```
+***
+New to go too?  Also read up on [Effective Go](https://golang.org/doc/effective_go.html)
