@@ -76,11 +76,9 @@ $ GLIDERLABS=~/go/src/github.com/gliderlabs
 $ mkdir -p $GLIDERLABS && cd $GLIDERLABS
 ### clone the project
 $ git clone git@github.com:gliderlabs/cmd.git && cd cmd
-### get go, glide, etc.
-$ brew tap && brew bundle
-### get the go libs required for cmd.io
-$ glide install -v
-### build to verify sanity
+### there's a Brewfile for mac devs...
+$ make setup
+### build to check sanity
 $ make clean && make build
 ```
 NOTE: 
