@@ -142,6 +142,13 @@ comlab dev
 09:23:17.569 [console] check
 09:23:17.570 [cmd] first time login sess.user=joebwan sess.remoteaddr=127.0.0.1:51390 sess.command=:ls cmd.user= cmd.name= dur=0
 ```
-Copying the .env.example file to .env didn't seem to work as expected.
+The .env.example file says to rename it to .env.  My clone has a .env directory that had to be removed first.  Afterward I was able to run builtin commands locally without issue:
+```
+$ rm -rf .env && cp .env.example .env
+$ grep -v "^#" .env
+export ACCESS_ENABLED=false
+export CONSOLE_ENABLED=false
+$ make dev         ### then proceed with ssh localhost... :create, etc.
+```
 ***
 New to go?  I found this very useful [Effective Go](https://golang.org/doc/effective_go.html)
