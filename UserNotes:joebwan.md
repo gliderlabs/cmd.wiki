@@ -76,7 +76,8 @@ $ GLIDERLABS=~/go/src/github.com/gliderlabs
 $ mkdir -p $GLIDERLABS && cd $GLIDERLABS
 ### clone the project
 $ git clone git@github.com:gliderlabs/cmd.git && cd cmd
-### there's a Brewfile for mac devs...
+### there's a Brewfile and a setup target
+$ brew bundle
 $ make setup
 ### build to check sanity
 $ make clean && make build
@@ -134,4 +135,13 @@ comlab dev
 08:53:36.172 [ssh] listening on 127.0.0.1:2223
 ```
 ***
-New to go too?  Also read up on [Effective Go](https://golang.org/doc/effective_go.html)
+[Issue #153](https://github.com/gliderlabs/cmd/pull/153) lets you get past these checks:
+```
+09:23:05.044 [console] check
+09:23:05.044 [cmd] first time login sess.user=joebwan sess.remoteaddr=127.0.0.1:51386 sess.command=:ls cmd.user= cmd.name= dur=0
+09:23:17.569 [console] check
+09:23:17.570 [cmd] first time login sess.user=joebwan sess.remoteaddr=127.0.0.1:51390 sess.command=:ls cmd.user= cmd.name= dur=0
+```
+Copying the .env.example file to .env didn't seem to work as expected.
+***
+New to go?  I found this very useful [Effective Go](https://golang.org/doc/effective_go.html)
