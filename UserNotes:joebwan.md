@@ -71,13 +71,14 @@ $ ssh joebwan@alpha.cmd.io sandsofthehourglass
 # Dev Locally (for mac)
 _I'm new to 'go' but they're all the same right?_
 ```
-### prep
+### pre clone prep
 $ GLIDERLABS=~/go/src/github.com/gliderlabs
 $ mkdir -p $GLIDERLABS && cd $GLIDERLABS
 ### clone the project
 $ git clone git@github.com:gliderlabs/cmd.git && cd cmd
-### there's a Brewfile and a setup target
+### these were required just once before make-dev
 $ brew bundle
+$ make test-env
 $ make setup
 ### build to check sanity
 $ make clean && make build
