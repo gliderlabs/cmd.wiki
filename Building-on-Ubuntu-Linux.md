@@ -6,6 +6,7 @@ Things I had to add to my system:
 * hugo (Could not build www-dev without `apt-get install hugo`)
 * docker (I have an "edge" version installed and `make build` fails with
 ```../github.com/gliderlabs/cmd/lib/docker/docker.go:19: undefined: client.DefaultVersion``` how to resolve?)
+    * docker version 17.05.0-ce is the latest edge version for the linux community edition.
 * docker-compose (I was not able to `make test-env` without docker-compose)
 * glide (According to apt-cache the package is golang-glide) Update `make setup` still fails with: ```[ERROR] Export failed for github.com/getsentry/raven-go: Error while exporting submodule sources```
 
