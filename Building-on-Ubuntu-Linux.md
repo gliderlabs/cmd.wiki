@@ -2,7 +2,7 @@ I know all the cool kids are using macs but I still use linux and wanted to buil
 
 Things I had to add to my linux system:
 * Go (Duh right? But specifically what version is minimum? Is it possible to have make install for both mac and linux?)
-  * Because I did not have [glide](https://glide.sh/) installed `make build` command failed complaining about go packages not existing. I manually ran `go get` the dependencies by hand to resolve. The Makefile can be updated to `go get github.com/Masterminds/glide`.
+  * Because I did not have [glide](https://glide.sh/) installed `make build` command failed complaining about go packages not existing. I manually ran `go get` for each dependency by hand to resolve. I have created a PR for the Makefile to install glide before running the dependency check.
 * hugo (Could not make the www-dev target without `apt-get install hugo`)
 * docker is required.  
   I got a docker error but it turns out the cmd package was in the wrong directory:
