@@ -1,0 +1,13 @@
+I know all the cool kids are using macs but I still use Linux and wanted to try cmd out. The experience was less than optimal on my Ubuntu system, but I get it there are extra things I need to do. There are dependencies that I will try to outline here and make pull requests to resolve when I get a chance.
+
+Things I had to add to my system:
+* Go (Duh right? But specifically what version is minimum? And is it possible to script the install for both mac and Linux?)
+  * For some reason the `make build` command did not `go get` the dependencies (had to do these by hand, may be a misconfiguration on my go environment), I see a script to install the brew dependencies for Mac but not Linux.
+* hugo (Could not build www-dev without `apt-get install hugo`)
+* docker (I have an "edge" version installed and `make build` fails with
+```../github.com/gliderlabs/cmd/lib/docker/docker.go:19: undefined: client.DefaultVersion``` how to resolve?)
+* docker-compose (I was not able to `make test-env` without docker-compose)
+
+Not trying to complain just want to get this to build on my system. I haven't spent a lot of time with it and maybe I missed a document on how to get a dev environment set up.
+
+
