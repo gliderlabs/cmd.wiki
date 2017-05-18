@@ -7,7 +7,7 @@ Things I had to add to my system:
 * docker (I have an "edge" version installed and `make build` fails with
 ```../github.com/gliderlabs/cmd/lib/docker/docker.go:19: undefined: client.DefaultVersion``` how to resolve?)
 * docker-compose (I was not able to `make test-env` without docker-compose)
-* glide (is there something available for Linux? I checked the apt-cache and see nothing) **current blocker**
+* glide (is there something available for Linux? According to apt-cache the package is golang-glide)
 
 Not trying to complain just want to get this to build on my system. I haven't spent a lot of time with it and maybe I missed a document on how to get a dev environment set up for Linux. If there is such a document please link me and I will read it.
 
