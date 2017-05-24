@@ -6,7 +6,7 @@ There are two ways to edit docs. We'll call them quick and advanced. The quick w
 
 Every page has a link at the bottom that says "Suggest Edits". This takes you to the GitHub edit page for the source file used to generate that page. Assuming you're logged into Github, you can make the edit on that page and then use the Github web interface to automatically create a new branch and submit a PR.
 
-You can also easily get to this edit page from the Github project by browsing to the file under the `docs` directory and clicking the pencil icon to the top right of the document.
+You can also easily get to this edit page from the Github project page by browsing to the file under the `docs` directory and clicking the pencil icon to the top right of the document.
 
 ## The Advanced Way
 
