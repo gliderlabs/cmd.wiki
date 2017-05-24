@@ -1,4 +1,4 @@
-Our [documentation](https://www.cmd.io/docs/) is generated from source in the project repository under `docs`. When changes to files under `docs` land in the `master` branch, they're deployed by our CI. So making edits to pages on the site is as easy as making a Pull Request against `master` and getting it merged. 
+Our [user documentation](https://www.cmd.io/docs/) is generated from source in the project repository under `docs`. When changes to files under `docs` land in the `master` branch, they're deployed by our CI. So making edits to pages on the site is as easy as making a Pull Request against `master` and getting it merged. 
 
 There are two ways to edit docs. We'll call them quick and advanced. The quick way is great for quick edits and for newcomers that don't want to set up the development environment. The advanced way lets you also make edits to the layouts and CSS, as well as run a local version to see live changes. 
 
