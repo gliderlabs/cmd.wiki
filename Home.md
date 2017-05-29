@@ -9,3 +9,4 @@ If you're here, you're probably also part of the `#cmd` channel in [Glider Labs 
 More resources:
 
  * [[WhyOpenSource]]
+ * Also everything in the sidebar to the right
