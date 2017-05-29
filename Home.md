@@ -10,3 +10,5 @@ More resources:
 
  * [[WhyOpenSource]]
  * Also everything in the sidebar to the right
+
+Please edit this wiki!
